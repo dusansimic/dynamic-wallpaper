@@ -50,7 +50,24 @@
   <releases>
     <release version="0.2.0" date="2026-12-19">
       <description translate="no">
-        <p>TODO: release notes.</p>
+        <p>New stuff:</p>
+        <ul>
+          <li>New keyboard shortcuts dialog</li>
+          <li>The form is cleared after a wallpaper is created</li>
+          <li>Updated to GNOME 51 and the latest libadwaita</li>
+        </ul>
+        <p>Bug fixes:</p>
+        <ul>
+          <li>Fixed translation of the wallpaper labels and the Spanish dark label</li>
+          <li>Long file names no longer break the layout</li>
+          <li>Safer saving: no half-written wallpapers on errors</li>
+        </ul>
+        <p>Added translations:</p>
+        <ul>
+          <li>Indonesian</li>
+          <li>Simplified Chinese</li>
+          <li>Greek</li>
+        </ul>
       </description>
     </release>
     <release version="0.1.0" date="2022-10-13">
