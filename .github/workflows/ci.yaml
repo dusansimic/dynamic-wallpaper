@@ -4,18 +4,83 @@ on:
   push:
     branches:
       - main
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  MANIFEST: build-aux/flatpak/me.dusansimic.DynamicWallpaper.Devel.json
+  # Known findings that fail only until the v0.2.0 tag exists (the screenshot
+  # URLs in the metainfo point to that tag). Remove the file after the release.
+  LINT_EXCEPTIONS: build-aux/flatpak/lint-exceptions.json
 
 jobs:
+  lint:
+    name: Lint and test (Python)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # PyGObject is built from source by `uv sync`.
+      - name: Install PyGObject build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libgirepository-2.0-dev libcairo2-dev pkg-config python3-dev
+      - uses: jdx/mise-action@v5
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-${{ hashFiles('uv.lock') }}
+          restore-keys: uv-${{ runner.os }}-
+      - name: Sync the virtual environment
+        run: mise exec -- uv sync --locked
+      - run: mise run lint:py
+      - run: mise run test
+
+  flathub-lint:
+    name: Lint manifest and Blueprint
+    runs-on: ubuntu-latest
+    # CI cannot run podman inside a container, so the jobs call the tools
+    # directly inside the same image that build-aux/sdk.sh uses.
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v7
+      - name: Lint the manifest
+        run: flatpak-builder-lint --exceptions --user-exceptions "$LINT_EXCEPTIONS" manifest "$MANIFEST"
+      - name: Lint Blueprint files
+        run: flatpak run --command=blueprint-compiler --filesystem="$PWD" --cwd="$PWD" org.gnome.Sdk//51 lint data/ui/*.blp
+      - name: Check Blueprint format
+        run: flatpak run --command=blueprint-compiler --filesystem="$PWD" --cwd="$PWD" org.gnome.Sdk//51 format data/ui/*.blp
+
   flatpak:
     name: Flatpak
     runs-on: ubuntu-latest
     container:
-      image: bilelmoussaoui/flatpak-github-actions:gnome-42
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
       options: --privileged
     steps:
-      - uses: actions/checkout@v2
-      - uses: bilelmoussaoui/flatpak-github-actions/flatpak-builder@v4
+      - uses: actions/checkout@v7
+      # run-tests enables the meson tests (desktop file and metainfo
+      # validation) during the build. The action provides xvfb for them.
+      # The bundle is uploaded as an artifact. GitHub keeps artifacts for
+      # 90 days (issue #73), so it is not a release channel.
+      - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
-          bundle: dynamic-wallpaper.flatpak
-          manifest-path: me.dusansimic.DynamicWallpaper.json
+          bundle: dynamic-wallpaper-devel.flatpak
+          manifest-path: ${{ env.MANIFEST }}
           cache-key: flatpak-builder-${{ github.sha }}
+          run-tests: true
+      # The action builds into `flatpak_app` and exports to `repo` (defaults).
+      # The `appstream-*screenshot*` errors are listed in the exceptions file.
+      - name: Lint the build directory
+        run: flatpak-builder-lint --exceptions --user-exceptions "$LINT_EXCEPTIONS" builddir flatpak_app
+      - name: Lint the repository
+        run: flatpak-builder-lint --exceptions --user-exceptions "$LINT_EXCEPTIONS" repo repo

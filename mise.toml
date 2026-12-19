@@ -91,11 +91,12 @@ build-aux/sdk.sh bash -euo pipefail -c '
 '''
 
 [tasks."flathub:lint"]
-description = "Run flatpak-builder-lint on manifest, appstream and repo"
+description = "Run flatpak-builder-lint on manifest and repo (same as CI)"
+# Metainfo is validated by the meson appstreamcli test. The exceptions file
+# covers the missing v0.2.0 screenshots; remove it after the tag exists.
 run = [
   "build-aux/sdk.sh flatpak-builder-lint manifest build-aux/flatpak/me.dusansimic.DynamicWallpaper.Devel.json",
-  "build-aux/sdk.sh flatpak-builder-lint appstream .flatpak/build/files/share/metainfo/me.dusansimic.DynamicWallpaper.Devel.metainfo.xml",
-  "build-aux/sdk.sh flatpak-builder-lint repo .flatpak/repo",
+  "build-aux/sdk.sh flatpak-builder-lint --exceptions --user-exceptions build-aux/flatpak/lint-exceptions.json repo .flatpak/repo",
 ]
 
 [tasks.ci]
