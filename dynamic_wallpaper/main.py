@@ -30,7 +30,8 @@ class DynamicWallpaperApplication(Adw.Application):
 
     def __init__(self, app_id, version):
         super().__init__(application_id=app_id,
-                         flags=Gio.ApplicationFlags.FLAGS_NONE)
+                         flags=Gio.ApplicationFlags.FLAGS_NONE,
+                         resource_base_path='/me/dusansimic/DynamicWallpaper')
         self.create_action('quit', self.on_quit_action, ['<primary>q'])
         self.create_action('about', self.on_about_action)
         self._app_id = app_id

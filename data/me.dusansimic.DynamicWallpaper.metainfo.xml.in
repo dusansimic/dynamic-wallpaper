@@ -1,25 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<component type="desktop">
+<component type="desktop-application">
   <id>@app_id@</id>
   <provides>
     <id>@app_id@.desktop</id>
   </provides>
   <launchable type="desktop-id">@app_id@.desktop</launchable>
   <name>Dynamic Wallpaper</name>
-  <developer_name>Dušan Simić</developer_name>
-  <summary>Create light/dark wallpapers for GNOME 42 and beyond</summary>
+  <developer id="me.dusansimic">
+    <name>Dušan Simić</name>
+  </developer>
+  <summary>Create light and dark wallpaper pairs</summary>
   <metadata_license>CC0-1.0</metadata_license>
-  <project_license>GPL-2.0</project_license>
+  <project_license>GPL-2.0-or-later</project_license>
   <url type="homepage">https://github.com/dusansimic/dynamic-wallpaper</url>
   <url type="bugtracker">https://github.com/dusansimic/dynamic-wallpaper/issues</url>
   <url type="vcs-browser">https://github.com/dusansimic/dynamic-wallpaper</url>
   <url type="translate">https://github.com/dusansimic/dynamic-wallpaper/tree/main/po</url>
+  <branding>
+    <color type="primary" scheme_preference="light">#ffd966</color>
+    <color type="primary" scheme_preference="dark">#251480</color>
+  </branding>
   <content_rating type="oars-1.1"/>
   <description>
     <p>
-      GNOME 42 introduced a dark style preference, and with it, support for
-      combined light/dark wallpaper pairs. Unfortunately, there's no easy way in
-      GNOME to add your own wallpaper pairs—until now!
+      GNOME supports combined light and dark wallpaper pairs. Unfortunately,
+      there is no easy way in GNOME to add your own wallpaper pairs. Until now!
     </p>
     <p>
       Dynamic Wallpaper makes it easy to select a wallpaper to use with the
@@ -30,12 +35,12 @@
   </description>
   <screenshots>
     <screenshot type="default">
-      <caption>Main window light theme</caption>
-      <image>https://raw.githubusercontent.com/dusansimic/dynamic-wallpaper/main/data/screenshots/main.png</image>
+      <caption>Main window in light style</caption>
+      <image>https://raw.githubusercontent.com/dusansimic/dynamic-wallpaper/v0.2.0/data/screenshots/main.png</image>
     </screenshot>
     <screenshot>
-      <caption>Main window dark theme</caption>
-      <image>https://raw.githubusercontent.com/dusansimic/dynamic-wallpaper/main/data/screenshots/main-dark.png</image>
+      <caption>Main window in dark style</caption>
+      <image>https://raw.githubusercontent.com/dusansimic/dynamic-wallpaper/v0.2.0/data/screenshots/main-dark.png</image>
     </screenshot>
   </screenshots>
   <recommends>
@@ -43,6 +48,11 @@
     <control>pointing</control>
   </recommends>
   <releases>
+    <release version="0.2.0" date="2026-12-19">
+      <description translate="no">
+        <p>TODO: release notes.</p>
+      </description>
+    </release>
     <release version="0.1.0" date="2022-10-13">
       <description translate="no">
         <p>New stuff:</p>

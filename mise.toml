@@ -94,6 +94,7 @@ build-aux/sdk.sh bash -euo pipefail -c '
 description = "Run flatpak-builder-lint on manifest, appstream and repo"
 run = [
   "build-aux/sdk.sh flatpak-builder-lint manifest build-aux/flatpak/me.dusansimic.DynamicWallpaper.Devel.json",
+  "build-aux/sdk.sh flatpak-builder-lint appstream .flatpak/build/files/share/metainfo/me.dusansimic.DynamicWallpaper.Devel.metainfo.xml",
   "build-aux/sdk.sh flatpak-builder-lint repo .flatpak/repo",
 ]
 

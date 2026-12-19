@@ -17,7 +17,7 @@
 # 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 from gi.repository import Gtk, Adw, Gio
-from .gdwFileRow import FileRow
+from .file_row import FileRow
 import os
 import shutil
 import xml.etree.cElementTree as ET

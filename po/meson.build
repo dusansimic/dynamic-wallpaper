@@ -1,5 +1,5 @@
 i18n.gettext(
-	app_id,
+	base_id,
 	args: [
 		'--copyright-holder=Dušan Simić <dusan.simic1810@gmail.com>',
 		'--msgid-bugs-address=dusan.simic1810@gmail.com',
