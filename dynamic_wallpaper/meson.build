@@ -36,6 +36,7 @@ install_data(
   'main.py',
   'window.py',
   'file_row.py',
+  'wallpaper.py',
   config_py,
   install_dir: moduledir,
 )

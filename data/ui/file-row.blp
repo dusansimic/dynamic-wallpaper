@@ -8,6 +8,7 @@ template $GdwFileRow: Adw.ActionRow {
   Gtk.Button button_location {
     valign: center;
     hexpand: false;
+    clicked => $on_button_clicked();
 
     child: Adw.ButtonContent button_location_content {
       icon-name: "document-open-symbolic";

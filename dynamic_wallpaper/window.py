@@ -1,6 +1,6 @@
 # window.py
 #
-# Copyright 2022 Dušan Simić
+# Copyright 2022-2026 Dušan Simić
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -16,111 +16,124 @@
 # with this program; if not, write to the Free Software Foundation, Inc.,
 # 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
-from gi.repository import Gtk, Adw, Gio
-from .config import PROFILE
+from pathlib import Path
+from typing import Any
+
+from gi.repository import Adw, Gio, Gtk
+
+from .config import PROFILE, RESOURCE_PATH
 from .file_row import FileRow
-import os
-import shutil
-import xml.etree.cElementTree as ET
+from .wallpaper import (
+    AlreadyExistsError,
+    InstallError,
+    NameProblem,
+    WallpaperPair,
+    host_data_dir,
+    install_pair,
+    pair_exists,
+    validate_name,
+)
 
 
-@Gtk.Template(resource_path='/me/dusansimic/DynamicWallpaper/window.ui')
+def _name_problem_message(problem: NameProblem) -> str:
+    match problem:
+        case NameProblem.EMPTY:
+            return _("Wallpaper name not set")
+        case NameProblem.SLASH_OR_NUL:
+            return _("Wallpaper name cannot contain null or /")
+        case NameProblem.CONTROL_CHARACTER:
+            return _("Wallpaper name cannot contain control characters")
+        case NameProblem.DOT_NAME:
+            return _("Wallpaper name cannot be . or ..")
+        case NameProblem.LEADING_DOT:
+            return _("Wallpaper name cannot start with a dot")
+        case NameProblem.TOO_LONG:
+            return _("Wallpaper name is too long")
+
+
+@Gtk.Template(resource_path=f"{RESOURCE_PATH}/window.ui")
 class DynamicWallpaperWindow(Adw.ApplicationWindow):
-    __gtype_name__ = 'DynamicWallpaperWindow'
+    __gtype_name__ = "DynamicWallpaperWindow"
 
+    # Template children are set by GTK at runtime, so type checkers see Unknown.
     toast_overlay = Gtk.Template.Child()
     input_rows = Gtk.Template.Child()
     entry_name = Gtk.Template.Child()
 
-    def __init__(self, **kwargs):
+    def __init__(self, **kwargs: Any) -> None:
         super().__init__(**kwargs)
 
-        if PROFILE == 'development':
-            self.add_css_class('devel')
+        if PROFILE == "development":
+            self.add_css_class("devel")
 
-        self._setup_actions()
+        create_action = Gio.SimpleAction.new("create", None)
+        create_action.connect("activate", self._on_create_action)
+        self.add_action(create_action)
+
+        self.file_light = FileRow(_("_Light wallpaper"))
+        self.file_light.set_use_underline(True)
+        self.file_dark = FileRow(_("_Dark wallpaper"))
+        self.file_dark.set_use_underline(True)
+        for row in (self.file_light, self.file_dark):
+            row.connect("error", self._on_file_row_error)
+            self.input_rows.add(row)
+
         self.entry_name.grab_focus()
 
-        self.file_light = FileRow(self, _('_Light wallpaper'))
-        self.file_light.set_use_underline(True)
-        self.file_dark = FileRow(self, _('_Dark wallpaper'))
-        self.file_dark.set_use_underline(True)
+    def _toast(self, message: str) -> None:
+        self.toast_overlay.add_toast(Adw.Toast.new(message))
 
-        self.input_rows.add(self.file_light)
-        self.input_rows.add(self.file_dark)
+    def _on_file_row_error(self, _row: FileRow, message: str) -> None:
+        self._toast(_("Could not open the file: {reason}").format(reason=message))
 
-    def _setup_actions(self):
-        _create_action = Gio.SimpleAction.new('create', None)
-        _create_action.connect('activate', self._on_create_action)
-        self.add_action(_create_action)
+    def _selected_path(self, row: FileRow, missing: str) -> Path | None:
+        """Return the local path of the file in the row, or toast why not."""
+        file: Gio.File | None = row.file
+        if file is None:
+            self._toast(missing)
+            return None
+        path = file.get_path()
+        if path is None:
+            self._toast(_("Only files on this computer can be used"))
+            return None
+        return Path(path)
 
-    def _on_create_action(self, _action, _param):
-        wp_name = self.entry_name.get_text().strip()
+    def _on_create_action(self, _action: Gio.SimpleAction, _param: None) -> None:
+        name = self.entry_name.get_text().strip()
 
-        if wp_name == "":
-            self.toast_overlay.add_toast(Adw.Toast.new(_('Wallpaper name not set')))
+        problem = validate_name(name)
+        if problem is not None:
+            self._toast(_name_problem_message(problem))
             return
-        elif not self._filename_valid(wp_name):
-            self.toast_overlay.add_toast(Adw.Toast.new(_('Wallpaper name cannot contain null or /')))
+
+        data_dir = host_data_dir()
+        if pair_exists(name, data_dir):
+            self._toast(_("Wallpaper with the same name already exists"))
             return
 
-        data_dir = os.path.join(os.environ.get('HOME'), '.local', 'share')
-        wall_dir = os.path.join(data_dir, 'backgrounds', wp_name)
-        xml_path = os.path.join(data_dir, 'gnome-background-properties', '{}.xml'.format(wp_name))
-        if any(map(os.path.exists, [wall_dir, xml_path])):
-            self.toast_overlay.add_toast(Adw.Toast.new(_('Wallpaper with the same name already exists')))
+        light = self._selected_path(
+            self.file_light, _("Light mode wallpaper not selected")
+        )
+        dark = self._selected_path(
+            self.file_dark, _("Dark mode wallpaper not selected")
+        )
+        if light is None or dark is None:
             return
 
         try:
-            light_path = self.file_light.wp_file.path
-            dark_path = self.file_dark.wp_file.path
-        except AttributeError:
-            self.toast_overlay.add_toast(Adw.Toast.new(_('No wallpapers selected')))
-
-        if (light_path == "" or not os.path.exists(light_path)):
-            self.toast_overlay.add_toast(Adw.Toast.new(_('Light mode wallpaper not selected')))
+            install_pair(WallpaperPair(name, light, dark), data_dir)
+        except AlreadyExistsError:
+            self._toast(_("Wallpaper with the same name already exists"))
             return
-        if (dark_path == "" or not os.path.exists(dark_path)):
-            self.toast_overlay.add_toast(Adw.Toast.new(_('Dark mode wallpaper not selected')))
+        except InstallError as error:
+            self._toast(
+                _("Could not create the wallpaper: {reason}").format(
+                    reason=error.reason
+                )
+            )
             return
 
-        data_dir = os.path.join(os.environ.get('HOME'), '.local', 'share')
-        props_dir = os.path.join(data_dir, 'gnome-background-properties')
-        bgs_dir = os.path.join(data_dir, 'backgrounds', wp_name)
-
-        l_wall_path = os.path.join(bgs_dir, "{}-l{}".format(wp_name, self.file_light.wp_file.ext))
-        d_wall_path = os.path.join(bgs_dir, "{}-d{}".format(wp_name, self.file_dark.wp_file.ext))
-        xml_path = os.path.join(props_dir, "{}.xml".format(wp_name))
-
-        self._make_dirs(props_dir, bgs_dir)
-        self._copy_wallpapers(l_wall_path, d_wall_path)
-        self._write_xml(wp_name, l_wall_path, d_wall_path, xml_path)
-
-        self.toast_overlay.add_toast(Adw.Toast.new(_('New dynamic wallpaper created')))
-
-    def _make_dirs(self, props_dir, bgs_dir):
-        os.makedirs(props_dir, exist_ok=True)
-        os.makedirs(bgs_dir, exist_ok=True)
-
-    def _copy_wallpapers(self, l_wall_path, d_wall_path):
-        shutil.copyfile(self.file_light.wp_file.path, l_wall_path)
-        shutil.copyfile(self.file_dark.wp_file.path, d_wall_path)
-
-    def _write_xml(self, wp_name, l_wall_path, d_wall_path, xml_path):
-        tree = ET.Element('wallpapers')
-        wallpaper = ET.SubElement(tree, 'wallpaper', {'deleted': 'false'})
-        ET.SubElement(wallpaper, 'name').text = wp_name
-        ET.SubElement(wallpaper, 'filename').text = l_wall_path
-        ET.SubElement(wallpaper, 'filename-dark').text = d_wall_path
-        ET.SubElement(wallpaper, 'options').text = 'zoom'
-        ET.SubElement(wallpaper, 'shade_type').text = 'solid'
-        ET.SubElement(wallpaper, 'pcolor').text = '#3465a4'
-        ET.SubElement(wallpaper, 'scolor').text = '#000000'
-        with open(os.path.join(xml_path), 'wb') as f:
-            f.write('<?xml version="1.0" encoding="UTF-8" ?><!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">'.encode('UTF-8'))
-            ET.ElementTree(tree).write(f, 'utf-8')
-
-    def _filename_valid(self, filename) -> bool:
-        invalid_chars = ['\0', '/']
-        return not any([c in invalid_chars for c in filename])
-
+        self._toast(_("New dynamic wallpaper created"))
+        self.entry_name.set_text("")
+        self.file_light.file = None
+        self.file_dark.file = None

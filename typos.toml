@@ -11,6 +11,6 @@ extend-exclude = [
 
 [default.extend-words]
 # Author names
-Dušan = "Dušan"
-Simić = "Simić"
+"Dušan" = "Dušan"
+"Simić" = "Simić"
 Rokwallaby = "Rokwallaby"

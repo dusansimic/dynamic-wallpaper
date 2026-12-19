@@ -1,68 +1,82 @@
-from gi.repository import Gtk, Adw, Gio
-import os
-import uuid
+# file_row.py
+#
+# Copyright 2022-2026 Dušan Simić
+#
+# This program is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation; either version 2 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along
+# with this program; if not, write to the Free Software Foundation, Inc.,
+# 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
-@Gtk.Template(resource_path='/me/dusansimic/DynamicWallpaper/file-row.ui')
+from gi.repository import Adw, Gio, GLib, GObject, Gtk
+
+from .config import RESOURCE_PATH
+
+
+@Gtk.Template(resource_path=f"{RESOURCE_PATH}/file-row.ui")
 class FileRow(Adw.ActionRow):
-    __gtype_name__ = 'GdwFileRow'
+    """A row with a button that opens a dialog to pick an image file."""
 
-    wp_file = None
+    __gtype_name__ = "GdwFileRow"
 
-    button_location = Gtk.Template.Child()
+    # Template children are set by GTK at runtime, so type checkers see Unknown.
     button_location_content = Gtk.Template.Child()
 
-    def __init__(self, parent, label, uid = None):
-        Adw.ActionRow.__init__(self)
+    # Backing field of the "file" GObject property.
+    _file: Gio.File | None = None
 
-        self._uid = uuid.uuid4() if uid == None else uid
+    @GObject.Signal(arg_types=(str,))  # ty: ignore[no-matching-overload]  # stub types arg_types wrongly
+    def error(self, message: str) -> None:
+        """Emitted when the file dialog fails. Not emitted when dismissed."""
 
-        self.set_title(label)
-        self.button_location.set_action_name('win.{}_open'.format(self._uid))
+    def __init__(self, title: str) -> None:
+        super().__init__(title=title)
 
-        self._setup_actions(parent)
+    @GObject.Property(type=Gio.File)
+    def file(self) -> Gio.File | None:
+        """The selected file or None."""
+        return self._file
 
-        imgs_filter = Gtk.FileFilter()
-        imgs_filter.set_name(_('PNG & JPEG'))
-        imgs_filter.add_mime_type('image/png')
-        imgs_filter.add_mime_type('image/jpeg')
+    @file.setter
+    def file(self, value: Gio.File | None) -> None:
+        self._file = value
+        name = value.get_basename() if value is not None else None
+        label = name or _("(None)")
+        self.button_location_content.set_label(label)
 
-        self._chooser = Gtk.FileChooserNative.new(
-            _('Select wallpaper'),
-            parent,
-            Gtk.FileChooserAction.OPEN,
-            None,
-            None
+    @Gtk.Template.Callback()
+    def on_button_clicked(self, _button: Gtk.Button) -> None:
+        images = Gtk.FileFilter()
+        images.set_name(_("PNG & JPEG"))
+        images.add_mime_type("image/png")
+        images.add_mime_type("image/jpeg")
+
+        filters = Gio.ListStore(item_type=Gtk.FileFilter)
+        filters.append(images)
+
+        dialog = Gtk.FileDialog(
+            title=_("Select wallpaper"),
+            filters=filters,
+            default_filter=images,
         )
-        self._chooser.set_filter(imgs_filter)
-        self._chooser.set_select_multiple(False)
-        self._chooser.connect('response', self._on_chooser_response)
+        root = self.get_root()
+        parent = root if isinstance(root, Gtk.Window) else None
+        dialog.open(parent, None, self._on_dialog_finished)
 
-    def _setup_actions(self, parent):
-        open_action = Gio.SimpleAction.new('{}_open'.format(self._uid), None)
-        open_action.connect('activate', self._on_open_action)
-        parent.add_action(open_action)
-
-    def _update_state(self):
-        self.button_location_content.set_label(self.wp_file.fname if self.wp_file else _('(None)'))
-
-    def _on_open_action(self, _action, _param):
-        self._chooser.show()
-
-    def _on_chooser_response(self, dialog, response):
-        dialog.hide()
-        if response == Gtk.ResponseType.ACCEPT:
-            files = dialog.get_files()
-            if files:
-                f = files[0]
-                path = f.get_path()
-                fname = os.path.basename(path)
-                _, ext = os.path.splitext(path)
-                self.wp_file = Wallpaper(path, fname, ext)
-                self._update_state()
-
-class Wallpaper:
-    def __init__(self, path, fname, ext):
-        self.path = path
-        self.fname = fname
-        self.ext = ext
-
+    def _on_dialog_finished(
+        self, dialog: Gtk.FileDialog, result: Gio.AsyncResult
+    ) -> None:
+        try:
+            self.file = dialog.open_finish(result)
+        except GLib.Error as error:
+            if error.matches(Gtk.dialog_error_quark(), Gtk.DialogError.DISMISSED):
+                return
+            self.emit("error", error.message)
