@@ -2,7 +2,7 @@ from gi.repository import Gtk, Adw, Gio
 import os
 import uuid
 
-@Gtk.Template(resource_path='/me/dusansimic/DynamicWallpaper/gdw-file-row.ui')
+@Gtk.Template(resource_path='/me/dusansimic/DynamicWallpaper/file-row.ui')
 class FileRow(Adw.ActionRow):
     __gtype_name__ = 'GdwFileRow'
 

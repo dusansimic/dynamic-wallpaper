@@ -34,6 +34,8 @@ class DynamicWallpaperApplication(Adw.Application):
                          resource_base_path='/me/dusansimic/DynamicWallpaper')
         self.create_action('quit', self.on_quit_action, ['<primary>q'])
         self.create_action('about', self.on_about_action)
+        self.set_accels_for_action('win.create', ['<primary>Return'])
+        self.set_accels_for_action('app.shortcuts', ['<primary>question'])
         self._app_id = app_id
         self._version = version
 

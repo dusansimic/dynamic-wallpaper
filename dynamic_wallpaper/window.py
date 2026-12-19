@@ -17,6 +17,7 @@
 # 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 from gi.repository import Gtk, Adw, Gio
+from .config import PROFILE
 from .file_row import FileRow
 import os
 import shutil
@@ -33,6 +34,9 @@ class DynamicWallpaperWindow(Adw.ApplicationWindow):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
+
+        if PROFILE == 'development':
+            self.add_css_class('devel')
 
         self._setup_actions()
         self.entry_name.grab_focus()

@@ -1,16 +1,16 @@
 using Gtk 4.0;
 using Adw 1;
 
-template DynamicWallpaperWindow : Adw.ApplicationWindow {
+template $DynamicWallpaperWindow: Adw.ApplicationWindow {
   title: _("Dynamic Wallpaper");
   default-width: 500;
   default-height: 450;
 
-  Gtk.Box {
-    orientation: vertical;
-
-    Adw.HeaderBar titlebar {
+  content: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
       centering-policy: strict;
+
       title-widget: Adw.WindowTitle {
         title: _("Dynamic Wallpaper");
       };
@@ -18,54 +18,59 @@ template DynamicWallpaperWindow : Adw.ApplicationWindow {
       [start]
       Gtk.Button {
         action-name: "win.create";
+        tooltip-text: _("Create a new dynamic wallpaper");
 
-        Adw.ButtonContent {
+        child: Adw.ButtonContent {
           icon-name: "document-new-symbolic";
-          label: _("Create");
-          tooltip-text: _("Create a new dynamic wallpaper");
-        }
+          label: _("_Create");
+          use-underline: true;
+        };
 
-        styles ["suggested-action"]
+        styles [
+          "suggested-action",
+        ]
       }
 
       [end]
       Gtk.MenuButton {
         icon-name: "open-menu-symbolic";
         menu-model: primary_menu;
+        primary: true;
+        tooltip-text: _("Main Menu");
       }
     }
 
-    Adw.ToastOverlay toast_overlay {
-      vexpand: true;
-
+    content: Adw.ToastOverlay toast_overlay {
       Adw.Clamp {
         tightening-threshold: 100;
         valign: center;
         margin-top: 36;
         margin-bottom: 36;
+        margin-start: 12;
+        margin-end: 12;
 
         Adw.PreferencesGroup input_rows {
+          title: _("New Wallpaper");
+
           Adw.EntryRow entry_name {
             title: _("_Name");
             use-underline: true;
           }
-
-          styles ["boxed-list"]
         }
       }
-    }
-  }
+    };
+  };
 }
 
 menu primary_menu {
   section {
     item {
-      label: _("Keyboard Shortcuts");
-      action: "win.show-help-overlay";
+      label: _("_Keyboard Shortcuts");
+      action: "app.shortcuts";
     }
 
     item {
-      label: _("About Dynamic Wallpaper");
+      label: _("_About Dynamic Wallpaper");
       action: "app.about";
     }
   }

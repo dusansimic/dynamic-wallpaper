@@ -42,7 +42,7 @@ run = [
 description = "Lint and check format of Blueprint files (in the SDK)"
 run = [
   "build-aux/sdk.sh --sdk blueprint-compiler lint data/ui/*.blp",
-  "for f in data/ui/*.blp; do build-aux/sdk.sh --sdk blueprint-compiler format \"$f\" | diff -u \"$f\" - || exit 1; done",
+  "build-aux/sdk.sh --sdk blueprint-compiler format data/ui/*.blp",
 ]
 
 [tasks.lint]
