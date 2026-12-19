@@ -1,10 +1,8 @@
 data/me.dusansimic.DynamicWallpaper.desktop.in
-data/me.dusansimic.DynamicWallpaper.appdata.xml.in
-data/me.dusansimic.DynamicWallpaper.gschema.xml
-src/gdw-file-row.ui
-src/window.ui
-src/gtk/help-overlay.ui
-src/gdwFileRow.py
-src/main.py
-src/window.py
-
+data/me.dusansimic.DynamicWallpaper.metainfo.xml.in
+data/ui/file-row.blp
+data/ui/window.blp
+data/ui/shortcuts-dialog.blp
+dynamic_wallpaper/file_row.py
+dynamic_wallpaper/main.py
+dynamic_wallpaper/window.py

@@ -1,6 +1,6 @@
 #!@PYTHON@
 
-# me.dusansimic.DynamicWallpaper.in
+# dynamic-wallpaper.in
 #
 # Copyright 2022 Dušan Simić
 #
@@ -18,29 +18,33 @@
 # with this program; if not, write to the Free Software Foundation, Inc.,
 # 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
-import os
-import sys
-import signal
-import locale
 import gettext
+import locale
+import os
+import signal
+import sys
 
-APP_ID = '@app_id@'
-VERSION = '@VERSION@'
-pkgdatadir = '@pkgdatadir@'
-localedir = '@localedir@'
+sys.path.insert(1, '@PKGDATADIR@')
 
-sys.path.insert(1, pkgdatadir)
+from dynamic_wallpaper.config import (  # noqa: E402
+    APP_ID,
+    BASE_ID,
+    LOCALEDIR,
+    PKGDATADIR,
+    VERSION,
+)
+
 signal.signal(signal.SIGINT, signal.SIG_DFL)
-locale.bindtextdomain('me.dusansimic.DynamicWallpaper', localedir)
-locale.textdomain('me.dusansimic.DynamicWallpaper')
-gettext.install('me.dusansimic.DynamicWallpaper', localedir)
+locale.bindtextdomain(BASE_ID, LOCALEDIR)
+locale.textdomain(BASE_ID)
+gettext.install(BASE_ID, LOCALEDIR)
 
 if __name__ == '__main__':
-    import gi
-
     from gi.repository import Gio
-    resource = Gio.Resource.load(os.path.join(pkgdatadir, '@app_id@.gresource'))
+
+    resource = Gio.Resource.load(os.path.join(PKGDATADIR, f'{BASE_ID}.gresource'))
     resource._register()
 
     from dynamic_wallpaper import main
+
     sys.exit(main.main(APP_ID, VERSION))

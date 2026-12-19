@@ -1,0 +1,6 @@
+{
+  "me.dusansimic.DynamicWallpaper.Devel": [
+    "appstream-missing-screenshots",
+    "appstream-screenshots-not-mirrored-in-ostree"
+  ]
+}

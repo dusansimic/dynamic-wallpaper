@@ -1,0 +1,266 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR Dušan Simić <dusan.simic1810@gmail.com>
+# This file is distributed under the same license as the me.dusansimic.DynamicWallpaper package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: me.dusansimic.DynamicWallpaper 0.0.4\n"
+"Report-Msgid-Bugs-To: https://github.com/dusansimic/dynamic-wallpaper/"
+"issues\n"
+"POT-Creation-Date: 2026-12-19 20:04+0000\n"
+"PO-Revision-Date: 2022-11-19 14:37+0700\n"
+"Last-Translator: yukidream <mashirokuratamorfo@gmail.com>\n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.2.1\n"
+
+#: data/me.dusansimic.DynamicWallpaper.desktop.in:2
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:8 data/ui/window.blp:5
+#: data/ui/window.blp:15 dynamic_wallpaper/main.py:64
+msgid "Dynamic Wallpaper"
+msgstr "Dynamic Wallpaper"
+
+#: data/me.dusansimic.DynamicWallpaper.desktop.in:3
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:12
+msgid "Create light and dark wallpaper pairs"
+msgstr ""
+
+#: data/me.dusansimic.DynamicWallpaper.desktop.in:9
+msgid "wallpaper;background;dark;light;theme;"
+msgstr ""
+
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:10
+msgid "Dušan Simić"
+msgstr "Dušan Simić"
+
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:25
+msgid ""
+"GNOME supports combined light and dark wallpaper pairs. Unfortunately, there "
+"is no easy way in GNOME to add your own wallpaper pairs. Until now!"
+msgstr ""
+
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:29
+msgid ""
+"Dynamic Wallpaper makes it easy to select a wallpaper to use with the "
+"default style and a different wallpaper (e.g. a nighttime version) to use "
+"with the dark style. Choose a name, save your wallpaper pair, then find it "
+"in GNOME Settings → Appearance → Background."
+msgstr ""
+
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:38
+#, fuzzy
+msgid "Main window in light style"
+msgstr "Jendela utama tema terang"
+
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:42
+#, fuzzy
+msgid "Main window in dark style"
+msgstr "Jendela utama tema gelap"
+
+#: data/ui/file-row.blp:15 dynamic_wallpaper/file_row.py:52
+msgid "(None)"
+msgstr ""
+
+#: data/ui/file-row.blp:20
+#, fuzzy
+msgid "Select wallpaper file"
+msgstr "Memilih latar belakang"
+
+#: data/ui/window.blp:21
+#, fuzzy
+msgid "Create a new dynamic wallpaper"
+msgstr "Membuat Latar belakang Dinamis"
+
+#: data/ui/window.blp:25
+#, fuzzy
+msgid "_Create"
+msgstr "Buat"
+
+#: data/ui/window.blp:39
+msgid "Main Menu"
+msgstr ""
+
+#: data/ui/window.blp:53
+#, fuzzy
+msgid "New Wallpaper"
+msgstr "Memilih latar belakang"
+
+#: data/ui/window.blp:56
+#, fuzzy
+msgid "_Name"
+msgstr "Nama"
+
+#: data/ui/window.blp:68
+msgid "_Keyboard Shortcuts"
+msgstr "_Pintasan Keyboard"
+
+#: data/ui/window.blp:73
+msgid "_About Dynamic Wallpaper"
+msgstr "_Tentang Latar belakang Dinamis"
+
+#: data/ui/shortcuts-dialog.blp:6
+#, fuzzy
+msgid "General"
+msgstr "Umum"
+
+#: data/ui/shortcuts-dialog.blp:9
+#, fuzzy
+msgid "Create Wallpaper"
+msgstr "Membuat Latar belakang Dinamis"
+
+#: data/ui/shortcuts-dialog.blp:14
+#, fuzzy
+msgid "Keyboard Shortcuts"
+msgstr "_Pintasan Keyboard"
+
+#: data/ui/shortcuts-dialog.blp:19
+#, fuzzy
+msgid "Quit"
+msgstr "Keluar"
+
+#: dynamic_wallpaper/file_row.py:58
+msgid "PNG & JPEG"
+msgstr "PNG & JPEG"
+
+#: dynamic_wallpaper/file_row.py:66
+msgid "Select wallpaper"
+msgstr "Memilih latar belakang"
+
+#: dynamic_wallpaper/main.py:81
+msgid "translator-credits"
+msgstr "yukidream"
+
+#: dynamic_wallpaper/window.py:41
+msgid "Wallpaper name not set"
+msgstr "Nama Latar belakang tidak bisa diatur"
+
+#: dynamic_wallpaper/window.py:43
+msgid "Wallpaper name cannot contain null or /"
+msgstr "Nama latar belakang tidak bisa mengandung null atau /"
+
+#: dynamic_wallpaper/window.py:45
+#, fuzzy
+msgid "Wallpaper name cannot contain control characters"
+msgstr "Nama latar belakang tidak bisa mengandung null atau /"
+
+#: dynamic_wallpaper/window.py:47
+#, fuzzy
+msgid "Wallpaper name cannot be . or .."
+msgstr "Nama latar belakang tidak bisa mengandung null atau /"
+
+#: dynamic_wallpaper/window.py:49
+#, fuzzy
+msgid "Wallpaper name cannot start with a dot"
+msgstr "Nama latar belakang tidak bisa mengandung null atau /"
+
+#: dynamic_wallpaper/window.py:51
+#, fuzzy
+msgid "Wallpaper name is too long"
+msgstr "Nama Latar belakang tidak bisa diatur"
+
+#: dynamic_wallpaper/window.py:73
+msgid "_Light wallpaper"
+msgstr "Latar belakang _Terang"
+
+#: dynamic_wallpaper/window.py:75
+msgid "_Dark wallpaper"
+msgstr "Latar belakang _Gelap"
+
+#: dynamic_wallpaper/window.py:87
+#, python-brace-format
+msgid "Could not open the file: {reason}"
+msgstr ""
+
+#: dynamic_wallpaper/window.py:97
+msgid "Only files on this computer can be used"
+msgstr ""
+
+#: dynamic_wallpaper/window.py:111 dynamic_wallpaper/window.py:126
+msgid "Wallpaper with the same name already exists"
+msgstr "Latar belakang dengan nama yang sama sudah ada"
+
+#: dynamic_wallpaper/window.py:115
+msgid "Light mode wallpaper not selected"
+msgstr "Latar belakang terang tidak dipilih"
+
+#: dynamic_wallpaper/window.py:118
+msgid "Dark mode wallpaper not selected"
+msgstr "Latar belakang gelap tidak dipilih"
+
+#: dynamic_wallpaper/window.py:130
+#, python-brace-format
+msgid "Could not create the wallpaper: {reason}"
+msgstr ""
+
+#: dynamic_wallpaper/window.py:136
+msgid "New dynamic wallpaper created"
+msgstr "Latar belakang dinamis baru dibuat"
+
+#~ msgid "Dynamic wallpaper creator for Gnome 42"
+#~ msgstr "Pembuat latar belakang dinamis untuk Gnome 42"
+
+#~ msgid "Bug fixes:"
+#~ msgstr "Perbaikan kutu:"
+
+#~ msgid "Fix quit keyboard shortcut"
+#~ msgstr "Memperbaiki pintasan keyboard keluar"
+
+#~ msgid "Added translations:"
+#~ msgstr "Menambahkan Terjemahan:"
+
+#~ msgid "French"
+#~ msgstr "Prancis"
+
+#~ msgid "Updated translations:"
+#~ msgstr "Memperbarui terjemahan:"
+
+#~ msgid "Turkish"
+#~ msgstr "Turki"
+
+#~ msgid "Window is now draggable from anywhere."
+#~ msgstr "Jendela sekarang bisa digerakan darimana saja."
+
+#~ msgid "Added and updated translations:"
+#~ msgstr "Menambahkan dan memperbarui terjemahan:"
+
+#~ msgid "Spanish"
+#~ msgstr "Spanyol"
+
+#~ msgid "Persian"
+#~ msgstr "Persia"
+
+#~ msgid "Russian"
+#~ msgstr "Rusia"
+
+#~ msgid "Czech"
+#~ msgstr "Ceko"
+
+#~ msgid "New translations and additional information in about dialog."
+#~ msgstr "Terjemahan baru dan informasi tambahan di dialog tentang."
+
+#~ msgid "Translated to:"
+#~ msgstr "Diterjemahkan ke:"
+
+#~ msgid "Italian"
+#~ msgstr "Italia"
+
+#~ msgid "Dutch"
+#~ msgstr "Belanda"
+
+#~ msgid "Occitan"
+#~ msgstr "Oksitan"
+
+#~ msgid "Brazilian Portugese"
+#~ msgstr "Bahasa Portugis Brasil"
+
+#~ msgid "First release 🥳"
+#~ msgstr "Rilisan pertama 🥳"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Show Shortcuts"
+#~ msgstr "Menunjukan Pintasan"

@@ -6,8 +6,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: me.dusansimic.DynamicWallpaper 0.0.4\n"
-"Report-Msgid-Bugs-To: dusan.simic1810@gmail.com\n"
-"POT-Creation-Date: 2022-10-12 08:24+0200\n"
+"Report-Msgid-Bugs-To: https://github.com/dusansimic/dynamic-wallpaper/"
+"issues\n"
+"POT-Creation-Date: 2026-12-19 20:04+0000\n"
 "PO-Revision-Date: 2022-11-01 20:57+0700\n"
 "Last-Translator: Le Bao Nguyen\n"
 "Language-Team: \n"
@@ -18,189 +19,248 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.1.1\n"
 
-#: data/me.dusansimic.DynamicWallpaper.desktop.in:3
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:8 src/window.ui:13
-#: src/main.py:68
+#: data/me.dusansimic.DynamicWallpaper.desktop.in:2
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:8 data/ui/window.blp:5
+#: data/ui/window.blp:15 dynamic_wallpaper/main.py:64
 msgid "Dynamic Wallpaper"
 msgstr "Hình nền động"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:9
+#: data/me.dusansimic.DynamicWallpaper.desktop.in:3
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:12
+msgid "Create light and dark wallpaper pairs"
+msgstr ""
+
+#: data/me.dusansimic.DynamicWallpaper.desktop.in:9
+msgid "wallpaper;background;dark;light;theme;"
+msgstr ""
+
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:10
 msgid "Dušan Simić"
 msgstr ""
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:10
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:16
-msgid "Dynamic wallpaper creator for Gnome 42"
-msgstr "Trình tạo hình nền động cho GNOME 42"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:20
-msgid "Main window light theme"
-msgstr "Chủ đề sáng cửa sổ chính"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:24
-msgid "Main window dark theme"
-msgstr "Chủ đề  tối cửa sổ chính"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:35
-msgid "Bug fixes:"
-msgstr "Sửa những lỗi:"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:37
-msgid "Fix quit keyboard shortcut"
-msgstr "Sửa phím tắt thóat"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:39
-msgid "Added translations:"
-msgstr "Đã thêm các bản dịch:"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:41
-msgid "French"
-msgstr "Tiếng Pháp"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:43
-msgid "Updated translations:"
-msgstr "Đã cập nhận các bản dịch:"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:45
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:62
-msgid "Turkish"
-msgstr "Tiếng Thổ Nhĩ Kỳ"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:51
-msgid "Window is now draggable from anywhere."
-msgstr "Cửa sổ nay đã có thể kéo thả từ mọi nơi."
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:52
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:25
 msgid ""
-"Current icon is fixed to follow Gnome HIG (the one made by Rokwallaby "
-"already did but I edited it) and a new nightly icon is made by daudix-UFO "
-"based on the original one."
+"GNOME supports combined light and dark wallpaper pairs. Unfortunately, there "
+"is no easy way in GNOME to add your own wallpaper pairs. Until now!"
 msgstr ""
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:57
-msgid "Added and updated translations:"
-msgstr "Đã thêm và chỉnh sửa các bản dịch:"
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:29
+msgid ""
+"Dynamic Wallpaper makes it easy to select a wallpaper to use with the "
+"default style and a different wallpaper (e.g. a nighttime version) to use "
+"with the dark style. Choose a name, save your wallpaper pair, then find it "
+"in GNOME Settings → Appearance → Background."
+msgstr ""
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:59
-msgid "Spanish"
-msgstr "Tiếng Tây Ban Nha"
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:38
+#, fuzzy
+msgid "Main window in light style"
+msgstr "Chủ đề sáng cửa sổ chính"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:60
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:72
-msgid "Persian"
-msgstr "Tiếng Ba Tư"
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:42
+#, fuzzy
+msgid "Main window in dark style"
+msgstr "Chủ đề  tối cửa sổ chính"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:61
-msgid "Russian"
-msgstr "Tiếng Nga"
+#: data/ui/file-row.blp:15 dynamic_wallpaper/file_row.py:52
+msgid "(None)"
+msgstr ""
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:63
-msgid "Czech"
-msgstr "Tiếng Séc"
+#: data/ui/file-row.blp:20
+#, fuzzy
+msgid "Select wallpaper file"
+msgstr "Chọn hình nền"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:69
-msgid "New translations and additional information in about dialog."
-msgstr "Bản dịch mới và một số  thông tin thêm ở hộp About."
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:70
-msgid "Translated to:"
-msgstr "Được dịch sang:"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:73
-msgid "Italian"
-msgstr "Tiếng Italy"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:74
-msgid "Dutch"
-msgstr "Tiếng Hà Lan"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:75
-msgid "Occitan"
-msgstr "Tiếng Occitan"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:76
-msgid "Brazilian Portugese"
-msgstr "Tiếng Bồ Đào Nha Brazil"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:82
-msgid "First release 🥳"
-msgstr "Bản phát hành đầu tiên 🥳"
-
-#: src/window.ui:22
-msgid "Create"
-msgstr "Tạo"
-
-#: src/window.ui:23
-msgid "Create Dynamic Wallpaper"
+#: data/ui/window.blp:21
+#, fuzzy
+msgid "Create a new dynamic wallpaper"
 msgstr "Tạo Hình nền động"
 
-#: src/window.ui:55
-msgid "Name"
+#: data/ui/window.blp:25
+#, fuzzy
+msgid "_Create"
+msgstr "Tạo"
+
+#: data/ui/window.blp:39
+msgid "Main Menu"
+msgstr ""
+
+#: data/ui/window.blp:53
+#, fuzzy
+msgid "New Wallpaper"
+msgstr "Chọn hình nền"
+
+#: data/ui/window.blp:56
+#, fuzzy
+msgid "_Name"
 msgstr "Tên"
 
-#: src/window.ui:74
+#: data/ui/window.blp:68
 msgid "_Keyboard Shortcuts"
 msgstr "_Phím tắt"
 
-#: src/window.ui:78
+#: data/ui/window.blp:73
 msgid "_About Dynamic Wallpaper"
 msgstr "Về Hình nền động"
 
-#: src/gtk/help-overlay.ui:11
-msgctxt "shortcut window"
+#: data/ui/shortcuts-dialog.blp:6
+#, fuzzy
 msgid "General"
 msgstr "Chung"
 
-#: src/gtk/help-overlay.ui:14
-msgctxt "shortcut window"
-msgid "Show Shortcuts"
-msgstr "Hiện các phím tắt"
+#: data/ui/shortcuts-dialog.blp:9
+#, fuzzy
+msgid "Create Wallpaper"
+msgstr "Tạo Hình nền động"
 
-#: src/gtk/help-overlay.ui:20
-msgctxt "shortcut window"
+#: data/ui/shortcuts-dialog.blp:14
+#, fuzzy
+msgid "Keyboard Shortcuts"
+msgstr "_Phím tắt"
+
+#: data/ui/shortcuts-dialog.blp:19
+#, fuzzy
 msgid "Quit"
 msgstr "Thóat"
 
-#: src/gdwFileRow.py:26
+#: dynamic_wallpaper/file_row.py:58
 msgid "PNG & JPEG"
 msgstr ""
 
-#: src/gdwFileRow.py:31
+#: dynamic_wallpaper/file_row.py:66
 msgid "Select wallpaper"
 msgstr "Chọn hình nền"
 
-#: src/main.py:78
+#: dynamic_wallpaper/main.py:81
 msgid "translator-credits"
 msgstr ""
 
-#: src/window.py:41
-msgid "Light wallpaper"
-msgstr "Hình nền sáng"
-
-#: src/window.py:42
-msgid "Dark wallpaper"
-msgstr "Hình nền tối"
-
-#: src/window.py:56
+#: dynamic_wallpaper/window.py:41
 msgid "Wallpaper name not set"
 msgstr "Tên hình nền chưa được đặt"
 
-#: src/window.py:59
+#: dynamic_wallpaper/window.py:43
 msgid "Wallpaper name cannot contain null or /"
 msgstr "Tên hình nền không thể  chứa rỗng hoặc có /"
 
-#: src/window.py:66
+#: dynamic_wallpaper/window.py:45
+#, fuzzy
+msgid "Wallpaper name cannot contain control characters"
+msgstr "Tên hình nền không thể  chứa rỗng hoặc có /"
+
+#: dynamic_wallpaper/window.py:47
+#, fuzzy
+msgid "Wallpaper name cannot be . or .."
+msgstr "Tên hình nền không thể  chứa rỗng hoặc có /"
+
+#: dynamic_wallpaper/window.py:49
+#, fuzzy
+msgid "Wallpaper name cannot start with a dot"
+msgstr "Tên hình nền không thể  chứa rỗng hoặc có /"
+
+#: dynamic_wallpaper/window.py:51
+#, fuzzy
+msgid "Wallpaper name is too long"
+msgstr "Tên hình nền chưa được đặt"
+
+#: dynamic_wallpaper/window.py:73
+msgid "_Light wallpaper"
+msgstr "Hình nền _sáng"
+
+#: dynamic_wallpaper/window.py:75
+msgid "_Dark wallpaper"
+msgstr "Hình nền _tối"
+
+#: dynamic_wallpaper/window.py:87
+#, python-brace-format
+msgid "Could not open the file: {reason}"
+msgstr ""
+
+#: dynamic_wallpaper/window.py:97
+msgid "Only files on this computer can be used"
+msgstr ""
+
+#: dynamic_wallpaper/window.py:111 dynamic_wallpaper/window.py:126
 msgid "Wallpaper with the same name already exists"
 msgstr "Hình nền cùng tên đã tồn tại tự trước"
 
-#: src/window.py:73
+#: dynamic_wallpaper/window.py:115
 msgid "Light mode wallpaper not selected"
 msgstr "Hình nền sáng chưa được đặt"
 
-#: src/window.py:76
+#: dynamic_wallpaper/window.py:118
 msgid "Dark mode wallpaper not selected"
 msgstr "Hình nền tối chưa được đặt"
 
-#: src/window.py:91
+#: dynamic_wallpaper/window.py:130
+#, python-brace-format
+msgid "Could not create the wallpaper: {reason}"
+msgstr ""
+
+#: dynamic_wallpaper/window.py:136
 msgid "New dynamic wallpaper created"
 msgstr "Hình nền động mới đã được tạo ra"
+
+#~ msgid "Dynamic wallpaper creator for Gnome 42"
+#~ msgstr "Trình tạo hình nền động cho GNOME 42"
+
+#~ msgid "Bug fixes:"
+#~ msgstr "Sửa những lỗi:"
+
+#~ msgid "Fix quit keyboard shortcut"
+#~ msgstr "Sửa phím tắt thóat"
+
+#~ msgid "Added translations:"
+#~ msgstr "Đã thêm các bản dịch:"
+
+#~ msgid "French"
+#~ msgstr "Tiếng Pháp"
+
+#~ msgid "Updated translations:"
+#~ msgstr "Đã cập nhận các bản dịch:"
+
+#~ msgid "Turkish"
+#~ msgstr "Tiếng Thổ Nhĩ Kỳ"
+
+#~ msgid "Window is now draggable from anywhere."
+#~ msgstr "Cửa sổ nay đã có thể kéo thả từ mọi nơi."
+
+#~ msgid "Added and updated translations:"
+#~ msgstr "Đã thêm và chỉnh sửa các bản dịch:"
+
+#~ msgid "Spanish"
+#~ msgstr "Tiếng Tây Ban Nha"
+
+#~ msgid "Persian"
+#~ msgstr "Tiếng Ba Tư"
+
+#~ msgid "Russian"
+#~ msgstr "Tiếng Nga"
+
+#~ msgid "Czech"
+#~ msgstr "Tiếng Séc"
+
+#~ msgid "New translations and additional information in about dialog."
+#~ msgstr "Bản dịch mới và một số  thông tin thêm ở hộp About."
+
+#~ msgid "Translated to:"
+#~ msgstr "Được dịch sang:"
+
+#~ msgid "Italian"
+#~ msgstr "Tiếng Italy"
+
+#~ msgid "Dutch"
+#~ msgstr "Tiếng Hà Lan"
+
+#~ msgid "Occitan"
+#~ msgstr "Tiếng Occitan"
+
+#~ msgid "Brazilian Portugese"
+#~ msgstr "Tiếng Bồ Đào Nha Brazil"
+
+#~ msgid "First release 🥳"
+#~ msgstr "Bản phát hành đầu tiên 🥳"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Show Shortcuts"
+#~ msgstr "Hiện các phím tắt"

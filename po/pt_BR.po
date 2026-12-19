@@ -9,8 +9,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: me.dusansimic.DynamicWallpaper\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-27 18:54+0200\n"
+"Report-Msgid-Bugs-To: https://github.com/dusansimic/dynamic-wallpaper/"
+"issues\n"
+"POT-Creation-Date: 2026-12-19 20:04+0000\n"
 "PO-Revision-Date: 2022-10-19 15:45-0300\n"
 "Last-Translator: Leonardo César Bottaro <contact@leobottaro.com>\n"
 "Language-Team: Brazilian Portuguese <pedro.saderazevedo@protonmail.com>\n"
@@ -21,192 +22,257 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1)\n"
 "X-Generator: Gtranslator 42.0\n"
 
-#: data/me.dusansimic.DynamicWallpaper.desktop.in:3
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:8 src/window.ui:13
-#: src/main.py:68
+#: data/me.dusansimic.DynamicWallpaper.desktop.in:2
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:8 data/ui/window.blp:5
+#: data/ui/window.blp:15 dynamic_wallpaper/main.py:64
 msgid "Dynamic Wallpaper"
 msgstr "Plano de Fundo Dinâmico"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:9
+#: data/me.dusansimic.DynamicWallpaper.desktop.in:3
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:12
+msgid "Create light and dark wallpaper pairs"
+msgstr ""
+
+#: data/me.dusansimic.DynamicWallpaper.desktop.in:9
+msgid "wallpaper;background;dark;light;theme;"
+msgstr ""
+
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:10
 msgid "Dušan Simić"
 msgstr "Dušan Simić"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:10
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:16
-msgid "Dynamic wallpaper creator for Gnome 42"
-msgstr "Criador do Plano de Fundo Dinâmico para o GNOME 42"
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:25
+msgid ""
+"GNOME supports combined light and dark wallpaper pairs. Unfortunately, there "
+"is no easy way in GNOME to add your own wallpaper pairs. Until now!"
+msgstr ""
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:20
-msgid "Main window light theme"
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:29
+msgid ""
+"Dynamic Wallpaper makes it easy to select a wallpaper to use with the "
+"default style and a different wallpaper (e.g. a nighttime version) to use "
+"with the dark style. Choose a name, save your wallpaper pair, then find it "
+"in GNOME Settings → Appearance → Background."
+msgstr ""
+
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:38
+#, fuzzy
+msgid "Main window in light style"
 msgstr "Tema claro da janela principal"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:24
-msgid "Main window dark theme"
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:42
+#, fuzzy
+msgid "Main window in dark style"
 msgstr "Tema escuro da janela principal"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:35
-msgid "Bug fixes:"
-msgstr "Erros corrigidos:"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:37
-msgid "Fix quit keyboard shortcut"
-msgstr "Corrigido atalho do teclado para sair"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:39
-msgid "Added translations:"
-msgstr "Adicionado as traduções:"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:41
-msgid "French"
-msgstr "Francês"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:43
-msgid "Updated translations:"
-msgstr "Atualizada as traduções:"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:45
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:62
-msgid "Turkish"
-msgstr "Turquês"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:51
-msgid "Window is now draggable from anywhere."
-msgstr "A Janela agora pode ser arrastada de qualquer lugar"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:52
-msgid ""
-"Current icon is fixed to follow Gnome HIG (the one made by Rokwallaby "
-"already did but I edited it) and a new nightly icon is made by daudix-UFO "
-"based on the original one."
+#: data/ui/file-row.blp:15 dynamic_wallpaper/file_row.py:52
+msgid "(None)"
 msgstr ""
-"O icone atual foi corrigido para seguir o Gnome HIG (O icone foi feito por Rokwallaby, "
-"mas eu modifiquei) e um novo icone para nightly foi feito por daudix-UFO "
-"baseado no icone original"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:57
-msgid "Added and updated translations:"
-msgstr "Adicionado e atualizado as traduções:"
+#: data/ui/file-row.blp:20
+#, fuzzy
+msgid "Select wallpaper file"
+msgstr "Selecionar plano de fundo"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:59
-msgid "Spanish"
-msgstr "Espanhol"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:60
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:72
-msgid "Persian"
-msgstr "Persa"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:61
-msgid "Russian"
-msgstr "Russo"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:63
-msgid "Czech"
-msgstr "Tcheco"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:69
-msgid "New translations and additional information in about dialog."
-msgstr "Novas traduções e informações adicionais na janela Sobre"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:70
-msgid "Translated to:"
-msgstr "Traduzido para:"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:73
-msgid "Italian"
-msgstr "Italiano"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:74
-msgid "Dutch"
-msgstr "Holandês"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:75
-msgid "Occitan"
-msgstr "Occitano"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:76
-msgid "Brazilian Portugese"
-msgstr "Português Brasileiro"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:82
-msgid "First release 🥳"
-msgstr "Primeira versão 🥳"
-
-#: src/window.ui:22
-msgid "Create"
-msgstr "Criar"
-
-#: src/window.ui:23
-msgid "Create Dynamic Wallpaper"
+#: data/ui/window.blp:21
+#, fuzzy
+msgid "Create a new dynamic wallpaper"
 msgstr "Criar Plano de Fundo Dinâmico"
 
-#: src/window.ui:55
-msgid "Name"
+#: data/ui/window.blp:25
+#, fuzzy
+msgid "_Create"
+msgstr "Criar"
+
+#: data/ui/window.blp:39
+msgid "Main Menu"
+msgstr ""
+
+#: data/ui/window.blp:53
+#, fuzzy
+msgid "New Wallpaper"
+msgstr "Selecionar plano de fundo"
+
+#: data/ui/window.blp:56
+#, fuzzy
+msgid "_Name"
 msgstr "Nome"
 
-#: src/window.ui:74
+#: data/ui/window.blp:68
 msgid "_Keyboard Shortcuts"
 msgstr "_Atalhos de teclado"
 
-#: src/window.ui:78
+#: data/ui/window.blp:73
 msgid "_About Dynamic Wallpaper"
 msgstr "_Sobre o Plano de Fundo Dinâmico"
 
-#: src/gtk/help-overlay.ui:11
-msgctxt "shortcut window"
+#: data/ui/shortcuts-dialog.blp:6
+#, fuzzy
 msgid "General"
 msgstr "Geral"
 
-#: src/gtk/help-overlay.ui:14
-msgctxt "shortcut window"
-msgid "Show Shortcuts"
-msgstr "Mostrar atalhos"
+#: data/ui/shortcuts-dialog.blp:9
+#, fuzzy
+msgid "Create Wallpaper"
+msgstr "Criar Plano de Fundo Dinâmico"
 
-#: src/gtk/help-overlay.ui:20
-msgctxt "shortcut window"
+#: data/ui/shortcuts-dialog.blp:14
+#, fuzzy
+msgid "Keyboard Shortcuts"
+msgstr "_Atalhos de teclado"
+
+#: data/ui/shortcuts-dialog.blp:19
+#, fuzzy
 msgid "Quit"
 msgstr "Sair"
 
-#: src/gdwFileRow.py:26
+#: dynamic_wallpaper/file_row.py:58
 msgid "PNG & JPEG"
 msgstr "PNG e JPEG"
 
-#: src/gdwFileRow.py:31
+#: dynamic_wallpaper/file_row.py:66
 msgid "Select wallpaper"
 msgstr "Selecionar plano de fundo"
 
-#: src/main.py:78
+#: dynamic_wallpaper/main.py:81
 msgid "translator-credits"
 msgstr "Pedro Sader Azevedo, Leonardo César Bottaro"
 
-#: src/window.py:41
-msgid "Light wallpaper"
-msgstr "Plano de fundo claro"
-
-#: src/window.py:42
-msgid "Dark wallpaper"
-msgstr "Plano de fundo escuro"
-
-#: src/window.py:56
+#: dynamic_wallpaper/window.py:41
 msgid "Wallpaper name not set"
 msgstr "Nome do plano de fundo não escrito"
 
-#: src/window.py:59
+#: dynamic_wallpaper/window.py:43
 msgid "Wallpaper name cannot contain null or /"
 msgstr "O nome do plano de fundo não pode conter null ou /"
 
-#: src/window.py:66
+#: dynamic_wallpaper/window.py:45
+#, fuzzy
+msgid "Wallpaper name cannot contain control characters"
+msgstr "O nome do plano de fundo não pode conter null ou /"
+
+#: dynamic_wallpaper/window.py:47
+#, fuzzy
+msgid "Wallpaper name cannot be . or .."
+msgstr "O nome do plano de fundo não pode conter null ou /"
+
+#: dynamic_wallpaper/window.py:49
+#, fuzzy
+msgid "Wallpaper name cannot start with a dot"
+msgstr "O nome do plano de fundo não pode conter null ou /"
+
+#: dynamic_wallpaper/window.py:51
+#, fuzzy
+msgid "Wallpaper name is too long"
+msgstr "Nome do plano de fundo não escrito"
+
+#: dynamic_wallpaper/window.py:73
+msgid "_Light wallpaper"
+msgstr "Plano de fundo _claro"
+
+#: dynamic_wallpaper/window.py:75
+msgid "_Dark wallpaper"
+msgstr "Plano de fundo _escuro"
+
+#: dynamic_wallpaper/window.py:87
+#, python-brace-format
+msgid "Could not open the file: {reason}"
+msgstr ""
+
+#: dynamic_wallpaper/window.py:97
+msgid "Only files on this computer can be used"
+msgstr ""
+
+#: dynamic_wallpaper/window.py:111 dynamic_wallpaper/window.py:126
 msgid "Wallpaper with the same name already exists"
 msgstr "Um plano de fundo com o mesmo nome já existe"
 
-#: src/window.py:73
+#: dynamic_wallpaper/window.py:115
 msgid "Light mode wallpaper not selected"
 msgstr "Plano de fundo claro não selecionado"
 
-#: src/window.py:76
+#: dynamic_wallpaper/window.py:118
 msgid "Dark mode wallpaper not selected"
 msgstr "Plano de fundo escuro não selecionado"
 
-#: src/window.py:91
+#: dynamic_wallpaper/window.py:130
+#, python-brace-format
+msgid "Could not create the wallpaper: {reason}"
+msgstr ""
+
+#: dynamic_wallpaper/window.py:136
 msgid "New dynamic wallpaper created"
 msgstr "Novo plano de fundo dinâmico criado"
+
+#~ msgid "Dynamic wallpaper creator for Gnome 42"
+#~ msgstr "Criador do Plano de Fundo Dinâmico para o GNOME 42"
+
+#~ msgid "Bug fixes:"
+#~ msgstr "Erros corrigidos:"
+
+#~ msgid "Fix quit keyboard shortcut"
+#~ msgstr "Corrigido atalho do teclado para sair"
+
+#~ msgid "Added translations:"
+#~ msgstr "Adicionado as traduções:"
+
+#~ msgid "French"
+#~ msgstr "Francês"
+
+#~ msgid "Updated translations:"
+#~ msgstr "Atualizada as traduções:"
+
+#~ msgid "Turkish"
+#~ msgstr "Turquês"
+
+#~ msgid "Window is now draggable from anywhere."
+#~ msgstr "A Janela agora pode ser arrastada de qualquer lugar"
+
+#~ msgid ""
+#~ "Current icon is fixed to follow Gnome HIG (the one made by Rokwallaby "
+#~ "already did but I edited it) and a new nightly icon is made by daudix-UFO "
+#~ "based on the original one."
+#~ msgstr ""
+#~ "O icone atual foi corrigido para seguir o Gnome HIG (O icone foi feito "
+#~ "por Rokwallaby, mas eu modifiquei) e um novo icone para nightly foi feito "
+#~ "por daudix-UFO baseado no icone original"
+
+#~ msgid "Added and updated translations:"
+#~ msgstr "Adicionado e atualizado as traduções:"
+
+#~ msgid "Spanish"
+#~ msgstr "Espanhol"
+
+#~ msgid "Persian"
+#~ msgstr "Persa"
+
+#~ msgid "Russian"
+#~ msgstr "Russo"
+
+#~ msgid "Czech"
+#~ msgstr "Tcheco"
+
+#~ msgid "New translations and additional information in about dialog."
+#~ msgstr "Novas traduções e informações adicionais na janela Sobre"
+
+#~ msgid "Translated to:"
+#~ msgstr "Traduzido para:"
+
+#~ msgid "Italian"
+#~ msgstr "Italiano"
+
+#~ msgid "Dutch"
+#~ msgstr "Holandês"
+
+#~ msgid "Occitan"
+#~ msgstr "Occitano"
+
+#~ msgid "Brazilian Portugese"
+#~ msgstr "Português Brasileiro"
+
+#~ msgid "First release 🥳"
+#~ msgstr "Primeira versão 🥳"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Show Shortcuts"
+#~ msgstr "Mostrar atalhos"

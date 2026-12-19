@@ -1,0 +1,9 @@
+"""Build-time configuration. Meson generates config.py from this file."""
+
+APP_ID = @APP_ID@
+BASE_ID = @BASE_ID@
+VERSION = @VERSION@
+PROFILE = @PROFILE@
+PKGDATADIR = @PKGDATADIR@
+LOCALEDIR = @LOCALEDIR@
+RESOURCE_PATH = @RESOURCE_PATH@

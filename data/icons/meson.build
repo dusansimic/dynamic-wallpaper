@@ -1,13 +1,18 @@
-application_id = 'me.dusansimic.DynamicWallpaper'
-
-scalable_dir = join_paths('hicolor', 'scalable', 'apps')
+scalable_dir = 'hicolor' / 'scalable' / 'apps'
+if profile == 'development'
+  icon_src = scalable_dir / '@0@.Devel.svg'.format(base_id)
+else
+  icon_src = scalable_dir / '@0@.svg'.format(base_id)
+endif
 install_data(
-  join_paths(scalable_dir, ('@0@.svg').format(application_id)),
-  install_dir: join_paths(get_option('datadir'), 'icons', scalable_dir)
+  icon_src,
+  install_dir: get_option('datadir') / 'icons' / scalable_dir,
+  rename: '@0@.svg'.format(app_id),
 )
 
-symbolic_dir = join_paths('hicolor', 'symbolic', 'apps')
+symbolic_dir = 'hicolor' / 'symbolic' / 'apps'
 install_data(
-  join_paths(symbolic_dir, ('@0@-symbolic.svg').format(application_id)),
-  install_dir: join_paths(get_option('datadir'), 'icons', symbolic_dir)
+  symbolic_dir / '@0@-symbolic.svg'.format(base_id),
+  install_dir: get_option('datadir') / 'icons' / symbolic_dir,
+  rename: '@0@-symbolic.svg'.format(app_id),
 )

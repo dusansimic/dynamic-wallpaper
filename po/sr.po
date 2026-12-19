@@ -3,206 +3,263 @@
 # This file is distributed under the same license as the Dynamic Wallpaper package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Dynamic Wallpaper 0.4.0\n"
-"Report-Msgid-Bugs-To: dusan.simic1810@gmail.com\n"
-"POT-Creation-Date: 2022-10-11 14:32+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Report-Msgid-Bugs-To: https://github.com/dusansimic/dynamic-wallpaper/"
+"issues\n"
+"POT-Creation-Date: 2026-12-19 20:04+0000\n"
+"PO-Revision-Date: 2026-12-19 21:00+0000\n"
+"Last-Translator: Dušan Simić <dusan.simic1810@gmail.com>\n"
+"Language-Team: Serbian\n"
+"Language: sr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: data/me.dusansimic.DynamicWallpaper.desktop.in:3
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:8 src/window.ui:13
-#: src/main.py:68
+#: data/me.dusansimic.DynamicWallpaper.desktop.in:2
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:8 data/ui/window.blp:5
+#: data/ui/window.blp:15 dynamic_wallpaper/main.py:64
 msgid "Dynamic Wallpaper"
 msgstr "Динамички Тапет"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:9
+#: data/me.dusansimic.DynamicWallpaper.desktop.in:3
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:12
+msgid "Create light and dark wallpaper pairs"
+msgstr "Направи парове светлих и тамних тапета"
+
+#: data/me.dusansimic.DynamicWallpaper.desktop.in:9
+msgid "wallpaper;background;dark;light;theme;"
+msgstr "тапета;позадина;тамна;светла;тема;"
+
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:10
 msgid "Dušan Simić"
 msgstr "Душан Симић"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:10
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:16
-msgid "Dynamic wallpaper creator for Gnome 42"
-msgstr "Креатор динамичких позадина за Гном 42"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:20
-msgid "Main window light theme"
-msgstr "Светла тема за главни прозор"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:24
-msgid "Main window dark theme"
-msgstr "Тамна тема за главни прозор"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:35
-msgid "Bug fixes:"
-msgstr "Поправке:"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:37
-msgid "Fix quit keyboard shortcut"
-msgstr "Поправљена пречица иза излаз"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:39
-msgid "Added translations:"
-msgstr "Додати преводи:"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:41
-msgid "French"
-msgstr "Француски"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:43
-msgid "Updated translations:"
-msgstr "Ажурирани преводи"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:45
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:62
-msgid "Turkish"
-msgstr "Турски"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:51
-msgid "Window is now draggable from anywhere."
-msgstr "Прозор се сада може превући са било ког места."
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:52
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:25
 msgid ""
-"Current icon is fixed to follow Gnome HIG (the one made by Rokwallaby "
-"already did but I edited it) and a new nightly icon is made by daudix-UFO "
-"based on the original one."
+"GNOME supports combined light and dark wallpaper pairs. Unfortunately, there "
+"is no easy way in GNOME to add your own wallpaper pairs. Until now!"
 msgstr ""
-"Тренутна икона је поправљена да прати Гномов ХИГ (икона од Rokwallaby"
-"је пратила ХИГ, али сам је променио) и нова икона је направљена од стране daudix-UFO"
-"која је базирана на оригиналу."
+"GNOME подржава спојене парове светле и тамне тапете. Нажалост, у GNOME-у не "
+"постоји једноставан начин да додате сопствене парове тапета. До сада!"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:57
-msgid "Added and updated translations:"
-msgstr "Додати и ажурирани преводи:"
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:29
+msgid ""
+"Dynamic Wallpaper makes it easy to select a wallpaper to use with the "
+"default style and a different wallpaper (e.g. a nighttime version) to use "
+"with the dark style. Choose a name, save your wallpaper pair, then find it "
+"in GNOME Settings → Appearance → Background."
+msgstr ""
+"Динамички Тапет олакшава избор тапете за подразумевани стил и друге тапете "
+"(нпр. ноћне верзије) за тамни стил. Изаберите назив, сачувајте пар тапета, "
+"па га пронађите у GNOME подешавањима → Изглед → Позадина."
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:59
-msgid "Spanish"
-msgstr "Шпански"
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:38
+msgid "Main window in light style"
+msgstr "Главни прозор у светлом стилу"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:60
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:72
-msgid "Persian"
-msgstr "Персијски"
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:42
+msgid "Main window in dark style"
+msgstr "Главни прозор у тамном стилу"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:61
-msgid "Russian"
-msgstr "Руски"
+#: data/ui/file-row.blp:15 dynamic_wallpaper/file_row.py:52
+msgid "(None)"
+msgstr "(Ништа)"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:63
-msgid "Czech"
-msgstr "Чешки"
+#: data/ui/file-row.blp:20
+msgid "Select wallpaper file"
+msgstr "Изаберите датотеку тапете"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:69
-msgid "New translations and additional information in about dialog."
-msgstr "Нови преводи и додатне информације у дијалогу."
+#: data/ui/window.blp:21
+msgid "Create a new dynamic wallpaper"
+msgstr "Направи нову динамичку тапету"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:70
-msgid "Translated to:"
-msgstr "Преведено на:"
+#: data/ui/window.blp:25
+msgid "_Create"
+msgstr "_Направи"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:73
-msgid "Italian"
-msgstr "Италијански"
+#: data/ui/window.blp:39
+msgid "Main Menu"
+msgstr "Главни мени"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:74
-msgid "Dutch"
-msgstr "Холандски"
+#: data/ui/window.blp:53
+msgid "New Wallpaper"
+msgstr "Нова тапета"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:75
-msgid "Occitan"
-msgstr "Окситански"
+#: data/ui/window.blp:56
+msgid "_Name"
+msgstr "На_зив"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:76
-msgid "Brazilian Portugese"
-msgstr "Португалски"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:82
-msgid "First release 🥳"
-msgstr "Прво издање 🥳"
-
-#: src/window.ui:22
-msgid "Create"
-msgstr "Направи"
-
-#: src/window.ui:23
-msgid "Create Dynamic Wallpaper"
-msgstr "Направи динамичку тапету"
-
-#: src/window.ui:55
-msgid "Name"
-msgstr "Назив"
-
-#: src/window.ui:74
+#: data/ui/window.blp:68
 msgid "_Keyboard Shortcuts"
 msgstr "_Пречице"
 
-#: src/window.ui:78
+#: data/ui/window.blp:73
 msgid "_About Dynamic Wallpaper"
 msgstr "_О Динамичком Тапету"
 
-#: src/gtk/help-overlay.ui:11
-msgctxt "shortcut window"
+#: data/ui/shortcuts-dialog.blp:6
 msgid "General"
-msgstr "Основно"
+msgstr "Опште"
 
-#: src/gtk/help-overlay.ui:14
-msgctxt "shortcut window"
-msgid "Show Shortcuts"
-msgstr "Покажи пречице"
+#: data/ui/shortcuts-dialog.blp:9
+msgid "Create Wallpaper"
+msgstr "Направи тапету"
 
-#: src/gtk/help-overlay.ui:20
-msgctxt "shortcut window"
+#: data/ui/shortcuts-dialog.blp:14
+msgid "Keyboard Shortcuts"
+msgstr "Пречице на тастатури"
+
+#: data/ui/shortcuts-dialog.blp:19
 msgid "Quit"
 msgstr "Изађи"
 
-#: src/gdwFileRow.py:26
+#: dynamic_wallpaper/file_row.py:58
 msgid "PNG & JPEG"
 msgstr "PNG и JPEG"
 
-#: src/gdwFileRow.py:31
+#: dynamic_wallpaper/file_row.py:66
 msgid "Select wallpaper"
 msgstr "Изаберите тапету"
 
-#: src/main.py:78
+#: dynamic_wallpaper/main.py:81
 msgid "translator-credits"
 msgstr "Алекса Огњановић <alexa.ognjanovic@protonmail.com>"
 
-#: src/window.py:41
-msgid "Light wallpaper"
-msgstr "Светла тапета"
-
-#: src/window.py:42
-msgid "Dark wallpaper"
-msgstr "Тамна тапета"
-
-#: src/window.py:56
+#: dynamic_wallpaper/window.py:41
 msgid "Wallpaper name not set"
 msgstr "Назив тапете није подешен"
 
-#: src/window.py:59
+#: dynamic_wallpaper/window.py:43
 msgid "Wallpaper name cannot contain null or /"
 msgstr "Назив тапете не може да садржи null или /"
 
-#: src/window.py:66
+#: dynamic_wallpaper/window.py:45
+msgid "Wallpaper name cannot contain control characters"
+msgstr "Назив тапете не може да садржи контролне знакове"
+
+#: dynamic_wallpaper/window.py:47
+msgid "Wallpaper name cannot be . or .."
+msgstr "Назив тапете не може бити . или .."
+
+#: dynamic_wallpaper/window.py:49
+msgid "Wallpaper name cannot start with a dot"
+msgstr "Назив тапете не може почињати тачком"
+
+#: dynamic_wallpaper/window.py:51
+msgid "Wallpaper name is too long"
+msgstr "Назив тапете је предугачак"
+
+#: dynamic_wallpaper/window.py:73
+msgid "_Light wallpaper"
+msgstr "_Светла тапета"
+
+#: dynamic_wallpaper/window.py:75
+msgid "_Dark wallpaper"
+msgstr "_Тамна тапета"
+
+#: dynamic_wallpaper/window.py:87
+#, python-brace-format
+msgid "Could not open the file: {reason}"
+msgstr "Датотека није могла да се отвори: {reason}"
+
+#: dynamic_wallpaper/window.py:97
+msgid "Only files on this computer can be used"
+msgstr "Могу се користити само датотеке на овом рачунару"
+
+#: dynamic_wallpaper/window.py:111 dynamic_wallpaper/window.py:126
 msgid "Wallpaper with the same name already exists"
 msgstr "Тапета са овим називом већ постоји"
 
-#: src/window.py:73
+#: dynamic_wallpaper/window.py:115
 msgid "Light mode wallpaper not selected"
 msgstr "Тапета светле теме није изабрана"
 
-#: src/window.py:76
+#: dynamic_wallpaper/window.py:118
 msgid "Dark mode wallpaper not selected"
 msgstr "Тапета тамне теме није изабрана"
 
-#: src/window.py:91
+#: dynamic_wallpaper/window.py:130
+#, python-brace-format
+msgid "Could not create the wallpaper: {reason}"
+msgstr "Тапета није могла да се направи: {reason}"
+
+#: dynamic_wallpaper/window.py:136
 msgid "New dynamic wallpaper created"
 msgstr "Направљен је нови динамички тапет"
+
+#~ msgid "Dynamic wallpaper creator for Gnome 42"
+#~ msgstr "Креатор динамичких позадина за Гном 42"
+
+#~ msgid "Bug fixes:"
+#~ msgstr "Поправке:"
+
+#~ msgid "Fix quit keyboard shortcut"
+#~ msgstr "Поправљена пречица иза излаз"
+
+#~ msgid "Added translations:"
+#~ msgstr "Додати преводи:"
+
+#~ msgid "French"
+#~ msgstr "Француски"
+
+#~ msgid "Updated translations:"
+#~ msgstr "Ажурирани преводи"
+
+#~ msgid "Turkish"
+#~ msgstr "Турски"
+
+#~ msgid "Window is now draggable from anywhere."
+#~ msgstr "Прозор се сада може превући са било ког места."
+
+#~ msgid ""
+#~ "Current icon is fixed to follow Gnome HIG (the one made by Rokwallaby "
+#~ "already did but I edited it) and a new nightly icon is made by daudix-UFO "
+#~ "based on the original one."
+#~ msgstr ""
+#~ "Тренутна икона је поправљена да прати Гномов ХИГ (икона од Rokwallabyје "
+#~ "пратила ХИГ, али сам је променио) и нова икона је направљена од стране "
+#~ "daudix-UFOкоја је базирана на оригиналу."
+
+#~ msgid "Added and updated translations:"
+#~ msgstr "Додати и ажурирани преводи:"
+
+#~ msgid "Spanish"
+#~ msgstr "Шпански"
+
+#~ msgid "Persian"
+#~ msgstr "Персијски"
+
+#~ msgid "Russian"
+#~ msgstr "Руски"
+
+#~ msgid "Czech"
+#~ msgstr "Чешки"
+
+#~ msgid "New translations and additional information in about dialog."
+#~ msgstr "Нови преводи и додатне информације у дијалогу."
+
+#~ msgid "Translated to:"
+#~ msgstr "Преведено на:"
+
+#~ msgid "Italian"
+#~ msgstr "Италијански"
+
+#~ msgid "Dutch"
+#~ msgstr "Холандски"
+
+#~ msgid "Occitan"
+#~ msgstr "Окситански"
+
+#~ msgid "Brazilian Portugese"
+#~ msgstr "Португалски"
+
+#~ msgid "First release 🥳"
+#~ msgstr "Прво издање 🥳"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Show Shortcuts"
+#~ msgstr "Покажи пречице"

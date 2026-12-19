@@ -1,0 +1,109 @@
+min_version = "2026.12.0"
+
+[tools]
+python = "3.14.11"
+uv = "0.14.0"
+ruff = "0.17.8"
+ty = "1.5.0"
+typos = "1.53.0"
+
+[settings]
+lockfile = true
+python.uv_venv_auto = "create|source"
+
+[env]
+UV_PYTHON = { value = "{{ tools.python.path }}", tools = true }
+
+[tasks.setup]
+description = "Install dev packages, pull the SDK container and prepare the Flatpak SDK"
+run = [
+  "uv sync",
+  "build-aux/sdk.sh true",
+]
+
+[tasks.fmt]
+description = "Format Python and Blueprint files"
+run = [
+  "ruff format dynamic_wallpaper tests",
+  "ruff check --fix dynamic_wallpaper tests",
+  "build-aux/sdk.sh --sdk blueprint-compiler format --fix data/ui/*.blp",
+]
+
+[tasks."lint:py"]
+description = "Check Python formatting, lint, types and typos"
+run = [
+  "ruff format --check dynamic_wallpaper tests",
+  "ruff check dynamic_wallpaper tests",
+  "ty check",
+  "typos",
+]
+
+[tasks."lint:blp"]
+description = "Lint and check format of Blueprint files (in the SDK)"
+run = [
+  "build-aux/sdk.sh --sdk blueprint-compiler lint data/ui/*.blp",
+  "build-aux/sdk.sh --sdk blueprint-compiler format data/ui/*.blp",
+]
+
+[tasks.lint]
+description = "Run all linters"
+depends = ["lint:py", "lint:blp"]
+
+[tasks.test]
+description = "Run pytest"
+run = "pytest"
+
+[tasks."meson:test"]
+description = "Configure with meson and run meson tests (in the SDK)"
+run = [
+  "build-aux/sdk.sh --sdk meson setup _build -Dprofile=development --wipe",
+  "build-aux/sdk.sh --sdk meson test -C _build --print-errorlogs",
+]
+
+[tasks."i18n:update"]
+description = "Regenerate POT and update PO files (in the SDK)"
+run = [
+  "build-aux/sdk.sh --sdk meson setup _build -Dprofile=development --reconfigure",
+  "build-aux/sdk.sh --sdk meson compile -C _build me.dusansimic.DynamicWallpaper-pot",
+  "build-aux/sdk.sh --sdk meson compile -C _build me.dusansimic.DynamicWallpaper-update-po",
+]
+
+[tasks.flatpak]
+description = "Build the Devel Flatpak bundle (in the container)"
+sources = [
+  "build-aux/flatpak/*.json",
+  "meson.build",
+  "meson.options",
+  "dynamic_wallpaper/**",
+  "data/**",
+  "po/**",
+]
+outputs = ["_dist/dynamic-wallpaper-devel.flatpak"]
+run = '''
+mkdir -p _dist
+build-aux/sdk.sh bash -euo pipefail -c '
+  flatpak-builder --force-clean --disable-rofiles-fuse \
+    --state-dir=.flatpak-builder --repo=.flatpak/repo \
+    .flatpak/build build-aux/flatpak/me.dusansimic.DynamicWallpaper.Devel.json
+  flatpak build-bundle .flatpak/repo _dist/dynamic-wallpaper-devel.flatpak \
+    me.dusansimic.DynamicWallpaper.Devel
+'
+'''
+
+[tasks."flathub:lint"]
+description = "Run flatpak-builder-lint on manifest and repo (same as CI)"
+# Metainfo is validated by the meson appstreamcli test. The exceptions file
+# covers the missing v0.2.0 screenshots; remove it after the tag exists.
+run = [
+  "build-aux/sdk.sh flatpak-builder-lint manifest build-aux/flatpak/me.dusansimic.DynamicWallpaper.Devel.json",
+  "build-aux/sdk.sh flatpak-builder-lint --exceptions --user-exceptions build-aux/flatpak/lint-exceptions.json repo .flatpak/repo",
+]
+
+[tasks.ci]
+description = "Run everything CI runs"
+run = [
+  { task = "lint" },
+  { tasks = ["test", "meson:test"] },
+  { task = "flatpak" },
+  { task = "flathub:lint" },
+]

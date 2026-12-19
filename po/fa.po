@@ -6,8 +6,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: me.dusansimic.DynamicWallpaper\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-27 18:54+0200\n"
+"Report-Msgid-Bugs-To: https://github.com/dusansimic/dynamic-wallpaper/"
+"issues\n"
+"POT-Creation-Date: 2026-12-19 20:04+0000\n"
 "PO-Revision-Date: 2022-04-30 18:29+0430\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -18,107 +19,200 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n==0 || n==1);\n"
 "X-Generator: Poedit 3.0.1\n"
 
-#: data/me.dusansimic.DynamicWallpaper.desktop.in:3
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:8 src/window.py:123
+#: data/me.dusansimic.DynamicWallpaper.desktop.in:2
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:8 data/ui/window.blp:5
+#: data/ui/window.blp:15 dynamic_wallpaper/main.py:64
 msgid "Dynamic Wallpaper"
 msgstr "پس‌زمینه پویا"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:9
+#: data/me.dusansimic.DynamicWallpaper.desktop.in:3
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:12
+#, fuzzy
+msgid "Create light and dark wallpaper pairs"
+msgstr "انتخاب تصویر پس‌زمینه حالت تیره"
+
+#: data/me.dusansimic.DynamicWallpaper.desktop.in:9
+msgid "wallpaper;background;dark;light;theme;"
+msgstr ""
+
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:10
 msgid "Dušan Simić"
 msgstr "Dušan Simić"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:10
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:16
-msgid "Dynamic wallpaper creator for Gnome 42"
-msgstr "سازنده پس‌زمینه پویا برای گنوم 42"
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:25
+msgid ""
+"GNOME supports combined light and dark wallpaper pairs. Unfortunately, there "
+"is no easy way in GNOME to add your own wallpaper pairs. Until now!"
+msgstr ""
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:20
-msgid "Main window light theme"
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:29
+msgid ""
+"Dynamic Wallpaper makes it easy to select a wallpaper to use with the "
+"default style and a different wallpaper (e.g. a nighttime version) to use "
+"with the dark style. Choose a name, save your wallpaper pair, then find it "
+"in GNOME Settings → Appearance → Background."
+msgstr ""
+
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:38
+#, fuzzy
+msgid "Main window in light style"
 msgstr "تم روشن پنجره اصلی"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:24
-msgid "Main window dark theme"
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:42
+#, fuzzy
+msgid "Main window in dark style"
 msgstr "تم تیره پنجره اصلی"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:35
-msgid "First release 🥳"
-msgstr "اولین نسخه 🥳"
+#: data/ui/file-row.blp:15 dynamic_wallpaper/file_row.py:52
+msgid "(None)"
+msgstr ""
 
-#: src/wallpaper_picker.ui:14
-msgid "_Select wallpaper"
-msgstr "_انتخاب تصویر پس‌زمینه"
+#: data/ui/file-row.blp:20
+#, fuzzy
+msgid "Select wallpaper file"
+msgstr "انتخاب تصویر پس‌زمینه"
 
-#: src/window.ui:40
-msgid "Wallpaper name"
-msgstr "نام تصویر پس‌زمینه"
+#: data/ui/window.blp:21
+#, fuzzy
+msgid "Create a new dynamic wallpaper"
+msgstr "پس‌زمینه پویای جدید ساخته شد"
 
-#: src/window.ui:52
-msgid "Create"
+#: data/ui/window.blp:25
+#, fuzzy
+msgid "_Create"
 msgstr "ایجاد"
 
-#: src/window.ui:70
+#: data/ui/window.blp:39
+msgid "Main Menu"
+msgstr ""
+
+#: data/ui/window.blp:53
+#, fuzzy
+msgid "New Wallpaper"
+msgstr "انتخاب تصویر پس‌زمینه"
+
+#: data/ui/window.blp:56
+msgid "_Name"
+msgstr ""
+
+#: data/ui/window.blp:68
 msgid "_Keyboard Shortcuts"
 msgstr "_میان‌بر های کیبورد"
 
-#: src/window.ui:74
+#: data/ui/window.blp:73
 msgid "_About Dynamic Wallpaper"
 msgstr "_درباره پس‌زمینه پویا"
 
-#: src/gtk/help-overlay.ui:11
-msgctxt "shortcut window"
+#: data/ui/shortcuts-dialog.blp:6
+#, fuzzy
 msgid "General"
 msgstr "عمومی"
 
-#: src/gtk/help-overlay.ui:14
-msgctxt "shortcut window"
-msgid "Show Shortcuts"
-msgstr "نشان دادن میانبر ها"
+#: data/ui/shortcuts-dialog.blp:9
+#, fuzzy
+msgid "Create Wallpaper"
+msgstr "انتخاب تصویر پس‌زمینه"
 
-#: src/gtk/help-overlay.ui:20
-msgctxt "shortcut window"
+#: data/ui/shortcuts-dialog.blp:14
+#, fuzzy
+msgid "Keyboard Shortcuts"
+msgstr "_میان‌بر های کیبورد"
+
+#: data/ui/shortcuts-dialog.blp:19
+#, fuzzy
 msgid "Quit"
 msgstr "خارج شدن"
 
-#: src/wallpaper_picker.py:29
+#: dynamic_wallpaper/file_row.py:58
 msgid "PNG & JPEG"
 msgstr "پی‌ان‌جی و جی‌پگ"
 
-#: src/wallpaper_picker.py:34
+#: dynamic_wallpaper/file_row.py:66
 msgid "Select wallpaper"
 msgstr "انتخاب تصویر پس‌زمینه"
 
-#: src/window.py:43
-msgid "Select light wallpaper"
-msgstr "انتخاب تصویر پس‌زمینه حالت روشن"
+#: dynamic_wallpaper/main.py:81
+msgid "translator-credits"
+msgstr "نیما فنی اصل <nma.fanniasl@gmail.com> <smartnima.com>"
 
-#: src/window.py:44
-msgid "Select dark wallpaper"
-msgstr "انتخاب تصویر پس‌زمینه حالت تیره"
-
-#: src/window.py:58
+#: dynamic_wallpaper/window.py:41
 msgid "Wallpaper name not set"
 msgstr "نام تصویر پس‌زمینه انتخاب نشده"
 
-#: src/window.py:61
+#: dynamic_wallpaper/window.py:43
 msgid "Wallpaper name cannot contain null or /"
 msgstr "نام تصویر پس‌زمینه نمی تواند شامل نال یا / باشد"
 
-#: src/window.py:68
+#: dynamic_wallpaper/window.py:45
+#, fuzzy
+msgid "Wallpaper name cannot contain control characters"
+msgstr "نام تصویر پس‌زمینه نمی تواند شامل نال یا / باشد"
+
+#: dynamic_wallpaper/window.py:47
+#, fuzzy
+msgid "Wallpaper name cannot be . or .."
+msgstr "نام تصویر پس‌زمینه نمی تواند شامل نال یا / باشد"
+
+#: dynamic_wallpaper/window.py:49
+#, fuzzy
+msgid "Wallpaper name cannot start with a dot"
+msgstr "نام تصویر پس‌زمینه نمی تواند شامل نال یا / باشد"
+
+#: dynamic_wallpaper/window.py:51
+#, fuzzy
+msgid "Wallpaper name is too long"
+msgstr "نام تصویر پس‌زمینه انتخاب نشده"
+
+#: dynamic_wallpaper/window.py:73
+msgid "_Light wallpaper"
+msgstr "انتخاب تصویر پس‌زمینه حالت _روشن"
+
+#: dynamic_wallpaper/window.py:75
+msgid "_Dark wallpaper"
+msgstr "انتخاب تصویر پس‌زمینه حالت _تیره"
+
+#: dynamic_wallpaper/window.py:87
+#, python-brace-format
+msgid "Could not open the file: {reason}"
+msgstr ""
+
+#: dynamic_wallpaper/window.py:97
+msgid "Only files on this computer can be used"
+msgstr ""
+
+#: dynamic_wallpaper/window.py:111 dynamic_wallpaper/window.py:126
 msgid "Wallpaper with the same name already exists"
 msgstr "تصویر پس‌زمینه با همین نام از قبل وجود دارد"
 
-#: src/window.py:72
+#: dynamic_wallpaper/window.py:115
 msgid "Light mode wallpaper not selected"
 msgstr "تصویر پس‌زمینه حالت روشن انتخاب نشده است"
 
-#: src/window.py:76
+#: dynamic_wallpaper/window.py:118
 msgid "Dark mode wallpaper not selected"
 msgstr "تصویر پس‌زمینه حالت تیره انتخاب نشده است"
 
-#: src/window.py:91
+#: dynamic_wallpaper/window.py:130
+#, python-brace-format
+msgid "Could not create the wallpaper: {reason}"
+msgstr ""
+
+#: dynamic_wallpaper/window.py:136
 msgid "New dynamic wallpaper created"
 msgstr "پس‌زمینه پویای جدید ساخته شد"
 
-#: src/window.py:126
-msgid "translator-credits"
-msgstr "نیما فنی اصل <nma.fanniasl@gmail.com> <smartnima.com>"
+#~ msgid "Dynamic wallpaper creator for Gnome 42"
+#~ msgstr "سازنده پس‌زمینه پویا برای گنوم 42"
+
+#~ msgid "First release 🥳"
+#~ msgstr "اولین نسخه 🥳"
+
+#~ msgid "_Select wallpaper"
+#~ msgstr "_انتخاب تصویر پس‌زمینه"
+
+#~ msgid "Wallpaper name"
+#~ msgstr "نام تصویر پس‌زمینه"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Show Shortcuts"
+#~ msgstr "نشان دادن میانبر ها"

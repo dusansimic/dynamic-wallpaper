@@ -3,16 +3,16 @@ config.set('app_id', app_id)
 
 subdir('ui')
 
-gnome.compile_resources(app_id,
-  'me.dusansimic.DynamicWallpaper.gresource.xml',
+gnome.compile_resources(base_id,
+  '@0@.gresource.xml'.format(base_id),
   gresource_bundle: true,
   install: true,
-  install_dir: join_paths(get_option('datadir'), meson.project_name()),
-  dependencies: blueprints
+  install_dir: get_option('datadir') / base_id,
+  dependencies: blueprints,
 )
 
 desktop_conf = configure_file(
-  input: '@0@.desktop.in'.format(meson.project_name()),
+  input: '@0@.desktop.in'.format(base_id),
   output: '@0@.desktop.in'.format(app_id),
   configuration: config,
 )
@@ -23,45 +23,34 @@ desktop_file = i18n.merge_file(
   type: 'desktop',
   po_dir: '../po',
   install: true,
-  install_dir: join_paths(get_option('datadir'), 'applications')
+  install_dir: get_option('datadir') / 'applications',
 )
 
 desktop_utils = find_program('desktop-file-validate', required: false)
 if desktop_utils.found()
   test('Validate desktop file', desktop_utils,
-    args: [desktop_file]
+    args: [desktop_file],
   )
 endif
 
-appstream_conf = configure_file(
-	input: '@0@.appdata.xml.in'.format(meson.project_name()),
-	output: '@0@.appdata.xml.in'.format(app_id),
-	configuration: config,
+metainfo_conf = configure_file(
+  input: '@0@.metainfo.xml.in'.format(base_id),
+  output: '@0@.metainfo.xml.in'.format(app_id),
+  configuration: config,
 )
 
-appstream_file = i18n.merge_file(
-  input: appstream_conf,
-  output: '@0@.appdata.xml'.format(app_id),
+metainfo_file = i18n.merge_file(
+  input: metainfo_conf,
+  output: '@0@.metainfo.xml'.format(app_id),
   po_dir: '../po',
   install: true,
-  install_dir: join_paths(get_option('datadir'), 'appdata')
+  install_dir: get_option('datadir') / 'metainfo',
 )
 
-appstream_util = find_program('appstream-util', required: false)
-if appstream_util.found()
-  test('Validate appstream file', appstream_util,
-    args: ['validate-relax', appstream_file]
-  )
-endif
-
-install_data('@0@.gschema.xml'.format(meson.project_name()),
-  install_dir: join_paths(get_option('datadir'), 'glib-2.0/schemas')
-)
-
-compile_schemas = find_program('glib-compile-schemas', required: false)
-if compile_schemas.found()
-  test('Validate schema file', compile_schemas,
-    args: ['--strict', '--dry-run', meson.current_source_dir()]
+appstreamcli = find_program('appstreamcli', required: false)
+if appstreamcli.found()
+  test('Validate metainfo file', appstreamcli,
+    args: ['validate', '--no-net', '--explain', metainfo_file],
   )
 endif
 

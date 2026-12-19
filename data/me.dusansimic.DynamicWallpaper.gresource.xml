@@ -2,7 +2,7 @@
 <gresources>
   <gresource prefix="/me/dusansimic/DynamicWallpaper">
     <file>window.ui</file>
-    <file>gdw-file-row.ui</file>
-    <file alias="gtk/help-overlay.ui">help-overlay.ui</file>
+    <file>file-row.ui</file>
+    <file>shortcuts-dialog.ui</file>
   </gresource>
 </gresources>

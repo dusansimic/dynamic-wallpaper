@@ -1,14 +1,23 @@
 using Gtk 4.0;
 using Adw 1;
 
-template GdwFileRow : Adw.ActionRow {
+template $GdwFileRow: Adw.ActionRow {
   activatable-widget: button_location;
+  title-lines: 1;
 
   Gtk.Button button_location {
     valign: center;
+    hexpand: false;
+    clicked => $on_button_clicked();
+
     child: Adw.ButtonContent button_location_content {
       icon-name: "document-open-symbolic";
       label: _("(None)");
+      can-shrink: true;
     };
+
+    accessibility {
+      label: _("Select wallpaper file");
+    }
   }
 }

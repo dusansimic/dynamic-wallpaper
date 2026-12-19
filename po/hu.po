@@ -6,8 +6,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: me.dusansimic.DynamicWallpaper\n"
-"Report-Msgid-Bugs-To: dusan.simic1810@gmail.com\n"
-"POT-Creation-Date: 2022-10-15 17:23+0200\n"
+"Report-Msgid-Bugs-To: https://github.com/dusansimic/dynamic-wallpaper/"
+"issues\n"
+"POT-Creation-Date: 2026-12-19 20:04+0000\n"
 "PO-Revision-Date: 2022-10-15 17:23+0200\n"
 "Last-Translator: Kokan <kokaipeter@gmail.com>\n"
 "Language-Team: \n"
@@ -17,195 +18,260 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: data/me.dusansimic.DynamicWallpaper.desktop.in:3
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:8 src/window.ui:13
-#: src/main.py:68
+#: data/me.dusansimic.DynamicWallpaper.desktop.in:2
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:8 data/ui/window.blp:5
+#: data/ui/window.blp:15 dynamic_wallpaper/main.py:64
 msgid "Dynamic Wallpaper"
 msgstr "Dinamikus háttérkép"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:9
+#: data/me.dusansimic.DynamicWallpaper.desktop.in:3
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:12
+msgid "Create light and dark wallpaper pairs"
+msgstr ""
+
+#: data/me.dusansimic.DynamicWallpaper.desktop.in:9
+msgid "wallpaper;background;dark;light;theme;"
+msgstr ""
+
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:10
 msgid "Dušan Simić"
 msgstr "Dušan Simić"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:10
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:16
-msgid "Dynamic wallpaper creator for Gnome 42"
-msgstr "Dinamikus háttérkép készítő Gnome 42-höz"
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:25
+msgid ""
+"GNOME supports combined light and dark wallpaper pairs. Unfortunately, there "
+"is no easy way in GNOME to add your own wallpaper pairs. Until now!"
+msgstr ""
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:20
-msgid "Main window light theme"
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:29
+msgid ""
+"Dynamic Wallpaper makes it easy to select a wallpaper to use with the "
+"default style and a different wallpaper (e.g. a nighttime version) to use "
+"with the dark style. Choose a name, save your wallpaper pair, then find it "
+"in GNOME Settings → Appearance → Background."
+msgstr ""
+
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:38
+#, fuzzy
+msgid "Main window in light style"
 msgstr "Fő ablak világos téme"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:24
-msgid "Main window dark theme"
+#: data/me.dusansimic.DynamicWallpaper.metainfo.xml.in:42
+#, fuzzy
+msgid "Main window in dark style"
 msgstr "Fő ablak sötét téma"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:35
-msgid "Bug fixes:"
-msgstr "Hibajavítások:"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:37
-msgid "Fix quit keyboard shortcut"
-msgstr "Kilépés gyorsbillentyűzet javítás"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:39
-msgid "Added translations:"
-msgstr "Új fordítások:"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:41
-msgid "French"
-msgstr "Francia"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:43
-msgid "Updated translations:"
-msgstr "Frissitett fordítások:"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:45
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:62
-msgid "Turkish"
-msgstr "Török"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:51
-msgid "Window is now draggable from anywhere."
-msgstr "Az ablak most már mozgatható"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:52
-msgid ""
-"Current icon is fixed to follow Gnome HIG (the one made by Rokwallaby "
-"already did but I edited it) and a new nightly icon is made by daudix-UFO "
-"based on the original one."
+#: data/ui/file-row.blp:15 dynamic_wallpaper/file_row.py:52
+msgid "(None)"
 msgstr ""
-"Aktuális ikon követni fogja a Gnome HIG-et (Rokwallaby által készített "
-"már müködött, de megváltoztattam) és az éjszakai ikont daudix-UFO készítette"
-"az eredeti alapján."
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:57
-msgid "Added and updated translations:"
-msgstr "Új és frissitett fordítások:"
+#: data/ui/file-row.blp:20
+#, fuzzy
+msgid "Select wallpaper file"
+msgstr "Válasz háttérképet"
 
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:59
-msgid "Spanish"
-msgstr "Spanyol"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:60
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:72
-msgid "Persian"
-msgstr "Perzsa"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:61
-msgid "Russian"
-msgstr "Orosz"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:63
-msgid "Czech"
-msgstr "Cseh"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:69
-msgid "New translations and additional information in about dialog."
-msgstr "Új fordítások és hozzáadott információk az about dialog."
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:70
-msgid "Translated to:"
-msgstr "Lefordítva:"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:73
-msgid "Italian"
-msgstr "Olasz"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:74
-msgid "Dutch"
-msgstr "Nederlands"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:75
-msgid "Occitan"
-msgstr "Occitaans"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:76
-msgid "Brazilian Portugese"
-msgstr "Brazil Protugál"
-
-#: data/me.dusansimic.DynamicWallpaper.appdata.xml.in:82
-msgid "First release 🥳"
-msgstr "Első kiadás 🥳"
-
-#: src/window.ui:22
-msgid "Create"
-msgstr "Létrehoz"
-
-#: src/window.ui:23
-msgid "Create Dynamic Wallpaper"
+#: data/ui/window.blp:21
+#, fuzzy
+msgid "Create a new dynamic wallpaper"
 msgstr "Dinamikus háttér létrehozása"
 
-#: src/window.ui:55
-msgid "Name"
+#: data/ui/window.blp:25
+#, fuzzy
+msgid "_Create"
+msgstr "Létrehoz"
+
+#: data/ui/window.blp:39
+msgid "Main Menu"
+msgstr ""
+
+#: data/ui/window.blp:53
+#, fuzzy
+msgid "New Wallpaper"
+msgstr "Válasz háttérképet"
+
+#: data/ui/window.blp:56
+#, fuzzy
+msgid "_Name"
 msgstr "Név"
 
-#: src/window.ui:74
+#: data/ui/window.blp:68
 msgid "_Keyboard Shortcuts"
 msgstr "_Gyorsbillentyűk"
 
-#: src/window.ui:78
+#: data/ui/window.blp:73
 msgid "_About Dynamic Wallpaper"
 msgstr "Dinamikus hátterek _informácio"
 
-#: src/gtk/help-overlay.ui:11
-msgctxt "shortcut window"
+#: data/ui/shortcuts-dialog.blp:6
+#, fuzzy
 msgid "General"
 msgstr "Általános"
 
-#: src/gtk/help-overlay.ui:14
-msgctxt "shortcut window"
-msgid "Show Shortcuts"
-msgstr "Mutasd a gyorsbillentyűket"
+#: data/ui/shortcuts-dialog.blp:9
+#, fuzzy
+msgid "Create Wallpaper"
+msgstr "Dinamikus háttér létrehozása"
 
-#: src/gtk/help-overlay.ui:20
-msgctxt "shortcut window"
+#: data/ui/shortcuts-dialog.blp:14
+#, fuzzy
+msgid "Keyboard Shortcuts"
+msgstr "_Gyorsbillentyűk"
+
+#: data/ui/shortcuts-dialog.blp:19
+#, fuzzy
 msgid "Quit"
 msgstr "Kilépés"
 
-#: src/gdwFileRow.py:26
+#: dynamic_wallpaper/file_row.py:58
 msgid "PNG & JPEG"
 msgstr "PNG és JPEG"
 
-#: src/gdwFileRow.py:31
+#: dynamic_wallpaper/file_row.py:66
 msgid "Select wallpaper"
 msgstr "Válasz háttérképet"
 
-#: src/main.py:78
+#: dynamic_wallpaper/main.py:81
 msgid "translator-credits"
 msgstr "Kokan <kokaipeter@gmail.com>"
 
-#: src/window.py:41
-msgid "Light wallpaper"
-msgstr "Világos háttérkép"
-
-#: src/window.py:42
-msgid "Dark wallpaper"
-msgstr "Sötét háttérkép"
-
-#: src/window.py:56
+#: dynamic_wallpaper/window.py:41
 msgid "Wallpaper name not set"
 msgstr "Háttérkép neve nem lett kitöltve"
 
-#: src/window.py:59
+#: dynamic_wallpaper/window.py:43
 msgid "Wallpaper name cannot contain null or /"
 msgstr "A háttérkép neve nem tartalmazhat null-t vagy /"
 
-#: src/window.py:66
+#: dynamic_wallpaper/window.py:45
+#, fuzzy
+msgid "Wallpaper name cannot contain control characters"
+msgstr "A háttérkép neve nem tartalmazhat null-t vagy /"
+
+#: dynamic_wallpaper/window.py:47
+#, fuzzy
+msgid "Wallpaper name cannot be . or .."
+msgstr "A háttérkép neve nem tartalmazhat null-t vagy /"
+
+#: dynamic_wallpaper/window.py:49
+#, fuzzy
+msgid "Wallpaper name cannot start with a dot"
+msgstr "A háttérkép neve nem tartalmazhat null-t vagy /"
+
+#: dynamic_wallpaper/window.py:51
+#, fuzzy
+msgid "Wallpaper name is too long"
+msgstr "Háttérkép neve nem lett kitöltve"
+
+#: dynamic_wallpaper/window.py:73
+msgid "_Light wallpaper"
+msgstr "_Világos háttérkép"
+
+#: dynamic_wallpaper/window.py:75
+msgid "_Dark wallpaper"
+msgstr "_Sötét háttérkép"
+
+#: dynamic_wallpaper/window.py:87
+#, python-brace-format
+msgid "Could not open the file: {reason}"
+msgstr ""
+
+#: dynamic_wallpaper/window.py:97
+msgid "Only files on this computer can be used"
+msgstr ""
+
+#: dynamic_wallpaper/window.py:111 dynamic_wallpaper/window.py:126
 msgid "Wallpaper with the same name already exists"
 msgstr "Azonos nevü háttérkép már létezik"
 
-#: src/window.py:73
+#: dynamic_wallpaper/window.py:115
 msgid "Light mode wallpaper not selected"
 msgstr "Világos háttérkép nem lett kiválasztva"
 
-#: src/window.py:76
+#: dynamic_wallpaper/window.py:118
 msgid "Dark mode wallpaper not selected"
 msgstr "Sötét háttérkép nem lett kiválasztva"
 
-#: src/window.py:91
+#: dynamic_wallpaper/window.py:130
+#, python-brace-format
+msgid "Could not create the wallpaper: {reason}"
+msgstr ""
+
+#: dynamic_wallpaper/window.py:136
 msgid "New dynamic wallpaper created"
 msgstr "Új dinamikus háttérkép elkészült"
+
+#~ msgid "Dynamic wallpaper creator for Gnome 42"
+#~ msgstr "Dinamikus háttérkép készítő Gnome 42-höz"
+
+#~ msgid "Bug fixes:"
+#~ msgstr "Hibajavítások:"
+
+#~ msgid "Fix quit keyboard shortcut"
+#~ msgstr "Kilépés gyorsbillentyűzet javítás"
+
+#~ msgid "Added translations:"
+#~ msgstr "Új fordítások:"
+
+#~ msgid "French"
+#~ msgstr "Francia"
+
+#~ msgid "Updated translations:"
+#~ msgstr "Frissitett fordítások:"
+
+#~ msgid "Turkish"
+#~ msgstr "Török"
+
+#~ msgid "Window is now draggable from anywhere."
+#~ msgstr "Az ablak most már mozgatható"
+
+#~ msgid ""
+#~ "Current icon is fixed to follow Gnome HIG (the one made by Rokwallaby "
+#~ "already did but I edited it) and a new nightly icon is made by daudix-UFO "
+#~ "based on the original one."
+#~ msgstr ""
+#~ "Aktuális ikon követni fogja a Gnome HIG-et (Rokwallaby által készített "
+#~ "már müködött, de megváltoztattam) és az éjszakai ikont daudix-UFO "
+#~ "készítetteaz eredeti alapján."
+
+#~ msgid "Added and updated translations:"
+#~ msgstr "Új és frissitett fordítások:"
+
+#~ msgid "Spanish"
+#~ msgstr "Spanyol"
+
+#~ msgid "Persian"
+#~ msgstr "Perzsa"
+
+#~ msgid "Russian"
+#~ msgstr "Orosz"
+
+#~ msgid "Czech"
+#~ msgstr "Cseh"
+
+#~ msgid "New translations and additional information in about dialog."
+#~ msgstr "Új fordítások és hozzáadott információk az about dialog."
+
+#~ msgid "Translated to:"
+#~ msgstr "Lefordítva:"
+
+#~ msgid "Italian"
+#~ msgstr "Olasz"
+
+#~ msgid "Dutch"
+#~ msgstr "Nederlands"
+
+#~ msgid "Occitan"
+#~ msgstr "Occitaans"
+
+#~ msgid "Brazilian Portugese"
+#~ msgstr "Brazil Protugál"
+
+#~ msgid "First release 🥳"
+#~ msgstr "Első kiadás 🥳"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Show Shortcuts"
+#~ msgstr "Mutasd a gyorsbillentyűket"
 
 #~ msgid "_Select wallpaper"
 #~ msgstr "Háttérkép _választás"
