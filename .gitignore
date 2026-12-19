@@ -1,1 +1,7 @@
 .vscode
+.venv/
+_build/
+.flatpak/
+.flatpak-builder/
+_dist/
+__pycache__/

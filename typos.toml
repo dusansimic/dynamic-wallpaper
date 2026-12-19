@@ -1,0 +1,16 @@
+[files]
+extend-exclude = [
+  "po/",
+  "*.po",
+  "*.pot",
+  "*.svg",
+  "*.png",
+  "mise.lock",
+  "uv.lock",
+]
+
+[default.extend-words]
+# Author names
+Dušan = "Dušan"
+Simić = "Simić"
+Rokwallaby = "Rokwallaby"
